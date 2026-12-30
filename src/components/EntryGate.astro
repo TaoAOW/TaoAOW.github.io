@@ -1,0 +1,183 @@
+<dialog open closedby="none" id="entry-gate" role="alertdialog" aria-labelledby="gate-title" aria-describedby="gate-description">
+  <div class="panel">
+    <div class="stripe"></div>
+    <div class="status">
+      <strong>收容警告<span>CONTAINMENT ALERT</span></strong>
+      <span class="code">TAO-001</span>
+    </div>
+    <div class="content">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor">
+          <circle r="94" stroke-dasharray="1 5.15" stroke-width="5" opacity=".55"/>
+          <circle r="86" opacity=".65"/>
+          {[0,120,240].map(angle => (
+            <g transform={'rotate(' + angle + ')'}>
+              <path d="M19 -68A71 71 0 0 1 69 18" stroke-width="7"/>
+              <path d="M-5 -92H5V-75H15L0 -58L-15 -75H-5Z" fill="currentColor" stroke="none"/>
+            </g>
+          ))}
+          <path d="M0 -46 48 38H-48Z" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M-5 -16H5L3 11H-3Z" fill="currentColor"/>
+          <circle cy="22" r="4.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <h2 id="gate-title">正在搭建<em>ing</em></h2>
+      <p id="gate-description">本站仍在施工，页面和功能可能随时变动。</p>
+      <button type="button" autofocus disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0M12 15v3"/>
+        </svg>
+        确认进入
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>
+        </svg>
+      </button>
+      <noscript>请启用 JavaScript 后刷新页面以确认进入。</noscript>
+    </div>
+    <div class="stripe"></div>
+  </div>
+</dialog>
+<script is:inline>
+  (() => {
+    const gate = document.getElementById('entry-gate')
+    const confirm = gate.querySelector('button')
+    const key = 'tao-construction-confirmed'
+    gate.removeAttribute('open')
+    try {
+      if (sessionStorage.getItem(key) === 'yes') return
+    } catch {}
+    gate.addEventListener('cancel', event => event.preventDefault())
+    gate.addEventListener('keydown', event => {
+      if (event.key === 'Escape') event.preventDefault()
+    })
+    confirm.disabled = false
+    confirm.addEventListener('click', () => {
+      try { sessionStorage.setItem(key, 'yes') } catch {}
+      gate.close()
+    })
+    gate.showModal()
+  })()
+</script>
+<style>
+  :global(html:has(#entry-gate[open])) { overflow: hidden }
+  :global(body:has(#entry-gate[open]) > :not(#entry-gate)) { visibility: hidden }
+  #entry-gate::backdrop { background: #08090b }
+  #entry-gate[open] {
+    --red: #ff4540;
+    --edge: clamp(12px, 4vw, 32px);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: var(--edge);
+    border: 0;
+    overflow: auto;
+    color: #faf7f2;
+    background:
+      radial-gradient(ellipse, transparent 32%, #07080be6 90%),
+      linear-gradient(#ff81730a 1px, transparent 1px) center / 44px 44px,
+      linear-gradient(90deg, #ff81730a 1px, transparent 1px) center / 44px 44px,
+      radial-gradient(ellipse, #501a1b, #0b0c0f 68%);
+  }
+  .panel {
+    position: relative;
+    margin: auto;
+    width: min(100%, 680px);
+    border: 1px solid #61403f;
+    background: radial-gradient(ellipse at 50% 36%, #2b1416, transparent 60%), #101114;
+    box-shadow: 0 28px 100px #0009, 0 0 72px #ff21100c;
+    text-align: center;
+  }
+  .panel::before, .panel::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--red) 0 0) left top / 24px 3px,
+      linear-gradient(var(--red) 0 0) left top / 3px 24px,
+      linear-gradient(var(--red) 0 0) right top / 24px 3px,
+      linear-gradient(var(--red) 0 0) right top / 3px 24px;
+    background-repeat: no-repeat;
+  }
+  .panel::after { transform: rotate(180deg) }
+  .stripe {
+    height: clamp(10px, 1.8vh, 16px);
+    background: repeating-linear-gradient(-54deg, #e5342e 0 16px, #110f11 16px 32px);
+  }
+  .status, .status strong, .code, .seal, button { display: flex; align-items: center }
+  .status {
+    padding: clamp(10px, 2vh, 16px) var(--edge);
+    border-bottom: 1px solid #ffffff1f;
+    justify-content: space-between;
+    font: bold 13px/1.5 var(--mono);
+    letter-spacing: .1em;
+  }
+  .status strong { color: #ff615c; letter-spacing: .18em; font-size: 14px; gap: 10px }
+  .status strong::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 10px var(--red);
+  }
+  .status strong span { font-size: 12px; letter-spacing: .12em }
+  .code { color: #c8bebd; gap: 12px }
+  .code::before {
+    content: '';
+    width: 62px;
+    height: 17px;
+    background: repeating-linear-gradient(90deg,#958787 0 1px, transparent 1px 4px,#958787 4px 7px,transparent 7px 9px,#958787 9px 11px,transparent 11px 12px);
+  }
+  .content { padding: clamp(24px, 5vh, 44px) var(--edge) clamp(32px, 6vh, 56px) }
+  .seal { justify-content: center; gap: 5%; color: var(--red) }
+  .seal svg { width: clamp(106px, min(39vw, 23vh), 192px); filter: drop-shadow(0 0 16px #ff2c2840) }
+  .seal::before, .seal::after {
+    content: '';
+    width: 22%;
+    height: 7px;
+    background: linear-gradient(90deg,transparent,#e04b45) left center/100% 1px no-repeat,
+      linear-gradient(#e04b45 0 0) right center/2px 7px no-repeat;
+  }
+  .seal::after { transform: rotate(180deg) }
+  h2 {
+    margin: clamp(16px, 3vh, 28px) 0 12px;
+    font-size: clamp(30px, 11.2vw, 76px);
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: .04em;
+    -webkit-text-stroke: .025em;
+  }
+  em {
+    color: var(--red);
+    font: italic 900 .94em/1 var(--mono);
+    letter-spacing: -.045em;
+    margin-left: .06em;
+  }
+  p { color: #c8c3c3; font-size: clamp(14px, 3.6vw, 17px); text-wrap: balance }
+  button {
+    justify-content: center;
+    gap: 14px;
+    margin: clamp(24px, 5vh, 42px) auto 0;
+    width: min(100%, 340px);
+    height: clamp(50px, 8vh, 62px);
+    color: #130909;
+    background: var(--red);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: .15em;
+    clip-path: polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  }
+  button:hover { background: #ff6962 }
+  button:focus-visible { box-shadow: inset 0 0 0 3px #ffeae5 }
+  button:active { transform: translateY(2px) }
+  @media (max-width: 540px) { .status strong span { display: none } }
+  @media (max-width: 350px) { .code::before { display: none } }
+</style>

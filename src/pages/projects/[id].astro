@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets'
+import ArrowLeft from '@lucide/astro/icons/arrow-left'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import Site from '../../layouts/Site.astro'
+import { projects } from '../../data'
+export function getStaticPaths() {
+  return Object.keys(projects).map(id => ({ params: { id } }))
+}
+const id = Astro.params.id as keyof typeof projects
+const project = projects[id]
+---
+<Site title={project.name} section="projects" description={project.summary}>
+  <article class="reading">
+    <a class="inline" href={'/#' + id}><ArrowLeft size={18}/>返回项目</a>
+    <h1 class="pixel">{project.name}</h1>
+    <p>{project.summary}</p>
+    <div class="tags">{project.tags.map(tag => <span>{tag}</span>)}</div>
+    <Image class="feature" src={project.image} alt={project.alt} width={1536} quality={89}/>
+    <div class="prose">
+      {id === 'jingbao' ? (
+        <>
+          <h2>一格水能做什么？</h2>
+          <p>我把一片地形切成许多小格子，每一格叫作一个元胞。格子里可以是水、沙子或者岩石。一滴水从高处落下来，遇到石头就向两边铺开。挪走底下的一块石头，整池水的去向都会跟着变。</p>
+          <p>晶胞的主沙盒只有一个连续的世界。玩家可以切换编辑和战斗模式，用笔刷画地形，或用法术改变眼前的材料。还有一个独立的织桥练习场，可以慢下来琢磨每一滴水应该落在哪儿。</p>
+          <h2>给世界改一条规则</h2>
+          <p>Rust 和 Bevy 负责模拟与画面，Python 处理脚本逻辑。每种元素在 <code>scripts/elements/</code> 里占一行，改完按 F5 就能重新加载。静止的区块会休眠，这样引擎可以把时间花在还有变化的地方。</p>
+        </>
+      ) : (
+        <>
+          <h2>从鼠标到手指</h2>
+          <p>这是基于开源游戏 <a href="https://github.com/tobspr-games/shapez.io">shapez.io</a> 做的个人学习项目。开采器产出几何图形，传送带将它们送入加工建筑，最后交给中心。第一条线很短，等到需要切割、染色、堆叠，如何安排空间就成了难题。</p>
+          <p>我把旋转、切换和取消放到了屏幕右侧。选中工具后，单指拖动可以连续铺设传送带。退出工具，单指就能移动地图，双指可以缩放。</p>
+          <h2>在鸿蒙上运行</h2>
+          <p>触控界面用 JavaScript 和 CSS 实现。鸿蒙应用用 ArkTS 和 ArkWeb 加载本地网页资源。浏览器和应用各自保存进度，存档不会自动同步。项目链接里有构建脚本和适配说明。</p>
+        </>
+      )}
+    </div>
+    <a class="btn primary" href={project.url} target="_blank" rel="noreferrer">在 GitHub 查看源码 <ArrowUpRight size={18}/></a>
+  </article>
+</Site>

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import Site from '../layouts/Site.astro'
+import Heading from '../components/Heading.astro'
+import valley from '../assets/valley.png'
+import { projects } from '../data'
+---
+<Site>
+  <section class="hero" aria-label="韬的博客">
+    <div class="landscape">
+      <Image class="scene" src={valley} quality={91} alt="雪山下的湖畔，一只小狐狸在草地上打盹" loading="eager" fetchpriority="high" />
+      <button class="fox" aria-label="摸摸小狐狸" title="摸摸小狐狸">
+        <span aria-hidden="true" class="sleep pixel">z<span>z</span>Z</span>
+        <span class="bubble" aria-live="polite"></span>
+      </button>
+    </div>
+    <div class="wrap">
+      <div class="notice">
+        <svg width="20" height="20" viewBox="0 0 18 18" fill="#282839" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M7 1h4v3h1v3h1v3h1v3h2v3H2v-3h2v-3h1V7h1V4h1z"/>
+          <path fill="#ff7d27" d="M8 2h2v3h1v3h1v3h1v2H5v-2h1V8h1V5h1zM3 14h12v1H3z"/>
+          <path fill="white" d="M7 6h4v2H7zm-1 4h6v2H6z"/>
+        </svg>
+        博客正在施工中
+      </div>
+      <h1 class="pixel">你好，我是<em>韬</em><span class="cursor" aria-hidden="true"></span></h1>
+      <p>在像素世界里写代码，做点好玩的东西。</p>
+      <div class="actions">
+        <a href="#projects" class="btn primary"><svg viewBox="0 0 12 14" width="14" height="16" fill="currentColor" aria-hidden="true"><path d="M0 0h2v1h2v1h2v1h2v1h2v1h2v4h-2v1H8v1H6v1H4v1H2v1H0z"/></svg>探索项目</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="projects" class="block">
+      <Heading text="我的项目" en="PROJECTS">
+        <svg slot="icon" width="38" height="32" viewBox="0 0 24 18" shape-rendering="crispEdges" fill="#25273a" aria-hidden="true">
+          <path d="M4 1h5v1h6V1h5v1h2v3h1v4h1v7h-1v1h-5v-1h-1v-1h-1v-2H8v2H7v1H6v1H1v-1H0V9h1V5h1V2h2z"/>
+          <path fill="#ff903d" d="M4 3h5v1h6V3h5v3h1v4h1v5h-4v-2h-1v-2H7v2H6v2H2v-5h1V6h1z"/>
+          <path fill="#ffcf79" d="M4 3h5v1H4zm11 0h5v1h-5z"/>
+          <path d="M6 5h2v2h2v2H8v2H6V9H4V7h2zm9 3h2v2h-2zm3-3h2v2h-2z"/>
+        </svg>
+      </Heading>
+      <div class="cards">
+        {Object.entries(projects).map(([id, project]) => (
+          <article class="card" id={id}>
+            <a href={'/projects/' + id + '/'}>
+              <div class="cover"><Image src={project.image} alt={project.alt} width={1200} quality={87} loading="eager" /></div>
+              <div class="card-copy">
+                <h3 class="pixel">{project.name}<ArrowUpRight size={25}/></h3>
+                <p>{project.summary}</p>
+                <div class="tags">{project.tags.map(tag => <span>{tag}</span>)}</div>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Site>
+<script>
+  const fox = document.querySelector<HTMLButtonElement>('.fox')!
+  const bubble = fox.querySelector<HTMLElement>('.bubble')!
+  const replies = ['再睡五分钟…', '耍起嘛！', '去湖边走走？', '晚安，程序员。']
+  let count = 0
+  let timer: number
+  fox.onclick = () => {
+    clearTimeout(timer)
+    bubble.textContent = replies[count++ % replies.length]
+    timer = window.setTimeout(() => bubble.textContent = '', 2400)
+  }
+</script>

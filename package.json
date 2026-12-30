@@ -1,0 +1,18 @@
+{
+  "name": "taoaow-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@fontsource/fusion-pixel-12px-proportional-sc": "6.0.1",
+    "@lucide/astro": "^1.97.0",
+    "astro": "7.5.5"
+  }
+}

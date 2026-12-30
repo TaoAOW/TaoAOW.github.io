@@ -1,0 +1,10 @@
+---
+interface Props { text: string; en: string }
+const { text, en } = Astro.props
+---
+<div class="section-heading">
+  <h2 class="pixel"><slot name="icon"/>{text}</h2>
+  <span>{en}</span>
+  <i></i>
+  <slot/>
+</div>
