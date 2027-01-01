@@ -20,19 +20,18 @@ tick()
 window.setInterval(tick,10000)
 function updateLog() {
   const times = document.querySelectorAll('.events time')
-  times.forEach((t,i) => { t.textContent = clock(entryTime()+[0,840,2340,3990][i],true) })
+  times.forEach((t,i) => { t.textContent = clock(entryTime()+[0,470,1190,1980][i],true) })
 }
 
 function show() {
   const hash = location.hash.slice(1)
-  const id = views.has(hash) ? hash : hash ? 'room' : main.dataset.initial!
+  const id = views.has(hash) ? hash : hash ? 'desktop' : main.dataset.initial!
   if (current === id) return
   const view = views.get(id)!
   const previous = current
   current = id
   transition?.cancel()
   const connect = previous === 'room' && id === 'desktop' && !reduced.matches
-  const screen = room.querySelector('.monitor')!.getBoundingClientRect()
   views.forEach(v => {
     v.hidden = v !== view && !(connect && v === room)
     v.inert = v !== view
@@ -41,6 +40,7 @@ function show() {
   view.scrollTop = 0
   if (!reduced.matches && previous) {
     if (connect) {
+      const screen = room.querySelector('.monitor')!.getBoundingClientRect()
       const clip = 'inset('+screen.top+'px '+(innerWidth-screen.right)+'px '+(innerHeight-screen.bottom)+'px '+screen.left+'px)'
       transition = desktop.animate([
         {clipPath:clip, opacity:.3, filter:'brightness(2.2)'},
@@ -55,11 +55,6 @@ function show() {
   if (id === 'log') {
     document.querySelector<HTMLElement>('#alert-dot')!.hidden = true
     updateLog()
-  }
-  const back = view.querySelector<HTMLAnchorElement>('.back')
-  if (back && view.classList.contains('archive')) {
-    back.href = previous === 'projects' ? '#projects' : '#desktop'
-    back.querySelector('span')!.textContent = previous === 'projects' ? '返回管理器' : '返回桌面'
   }
   if (previous) view.focus({preventScroll:true})
   if (view === terminal && matchMedia('(pointer:fine)').matches) input.focus()
@@ -85,10 +80,11 @@ function run(command:string) {
   if (!command) return
   print('guest@tao:~$ '+command,true)
   switch(command.toLowerCase().replace(/\.exe$/,'')) {
-    case 'help': print('ls  列出项目\nopen 项目名  打开档案\ncat Error.log  查看异常日志\nwhoami  访客身份    date  本地时间\nclear  清屏    exit  返回桌面'); break
-    case 'ls': print('晶胞.exe  [jingbao]\n异形工厂.exe  [shapez]'); break
+    case 'help': print('ls  列出目录\nopen 目录名  打开目录\ncat Error.log  查看异常日志\nwhoami  访客身份    date  本地时间\nclear  清屏    exit  返回桌面'); break
+    case 'ls': print('晶胞.exe  [jingbao]\n我的书架  [books]\n学习记录  [study]'); break
     case 'open jingbao': case 'open 晶胞': location.hash = 'jingbao'; break
-    case 'open shapez': case 'open 异形工厂': location.hash = 'shapez'; break
+    case 'open books': case 'open 书架': location.hash='books'; break
+    case 'open study': case 'open 学习': location.hash='study'; break
     case 'cat error.log': location.hash='log'; break
     case 'date': print(new Date().toLocaleString('zh-CN')); break
     case 'whoami': print('guest / TAO-001  ·  公开档案只读权限'); break

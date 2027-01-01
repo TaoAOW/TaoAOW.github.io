@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import Terrain from './Terrain.astro'
 import External from '@lucide/astro/icons/arrow-up-right'
 import File from '@lucide/astro/icons/file-text'
 import Left from '@lucide/astro/icons/chevron-left'
@@ -58,7 +58,7 @@ import '../styles/archive.css'
               <article hidden>
                 <h2>{file.title}</h2>
                 <p>{file.body}</p>
-                {file.cover && <Image class="cover" src={project.image} alt={project.alt} width={1100} quality={86} loading="lazy"/>}
+                {file.cover && <div class="cover"><Terrain/></div>}
                 {file.source && <a class="source" href={project.url} target="_blank" rel="noreferrer">查看 GitHub 源码<External size={18}/></a>}
                 <button class="continue">下一份档案<Right size={17}/></button>
               </article>

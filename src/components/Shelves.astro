@@ -1,0 +1,100 @@
+---
+import {books,studies} from '../shelves'
+import ScreenBar from './ScreenBar.astro'
+import BookArt from './BookArt.astro'
+import Notebook from '@lucide/astro/icons/notebook-pen'
+---
+<section class="panel" data-view="books" aria-label="我的书架" tabindex="-1" hidden>
+  <ScreenBar name="books" title="我的书架"/>
+  <div class="library">
+    <nav aria-label="选择书籍">
+      {books.map((book,i)=>
+        <button data-book={book.id} aria-pressed={i===0?'true':'false'} style={'--ink:'+book.color}>
+          <span>0{i+1}</span><div>{book.title}<small>{book.author}</small></div>
+        </button>
+      )}
+    </nav>
+    <div class="paper" aria-live="polite">
+      {books.map((book,i)=>{
+        const pair=books.find(b=>b.id===book.pair)
+        return <article data-note={book.id} hidden={i!==0} style={'--ink:'+book.color}>
+          <div class="heading">
+            <div class="art"><BookArt id={book.id}/></div>
+            <div>
+              <small>NO. 0{i+1}　/　{book.kind}</small>
+              <h2>{book.title}</h2>
+              <div class="author">{book.author}</div>
+            </div>
+          </div>
+          <p>{book.text}</p>
+          {pair && <details open>
+            <summary>对读　《{pair.title}》</summary>
+            <p>{pair.text}</p>
+          </details>}
+        </article>
+      })}
+    </div>
+  </div>
+</section>
+
+<section class="panel" data-view="study" aria-label="学习记录" tabindex="-1" hidden>
+  <ScreenBar name="study" title="学习记录"/>
+  <div class="study">
+    {studies.length===0 ?
+      <div class="empty">
+        <Notebook size={54} stroke-width={1.25}/>
+        <h2>还没有学习记录</h2>
+        <a href="#books">去书架看看 →</a>
+      </div> :
+      studies.map(item=><article><h2>{item.title}</h2><p>{item.note}</p></article>)}
+  </div>
+</section>
+<script>
+  const picker=document.querySelectorAll<HTMLButtonElement>('[data-book]')
+  const notes=document.querySelectorAll<HTMLElement>('[data-note]')
+  const paper=document.querySelector<HTMLElement>('.paper')!
+  picker.forEach(button=>{
+    button.onclick=()=>{
+      picker.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+      notes.forEach(note=>note.hidden=note.dataset.note!==button.dataset.book)
+      paper.scrollTop=0
+      button.scrollIntoView({block:'nearest',inline:'nearest'})
+    }
+  })
+</script>
+<style>
+  section {background:radial-gradient(ellipse at 85% 4%,#1d3664,transparent 62%),#060f22}
+  .library,.study {width:min(1200px,100%);margin:3vh auto;display:grid;grid-template-columns:minmax(230px,30%) 1fr;gap:clamp(20px,4vw,64px);min-height:0;flex:1}
+  nav {display:flex;gap:12px;flex-direction:column;overflow:auto;scrollbar-width:thin;padding:5px}
+  nav button {display:flex;text-align:left;align-items:center;gap:16px;padding:18px 16px;font-size:clamp(16px,1.4vw,22px);background:#101d35;border-left:5px solid var(--ink);transition:.2s;box-shadow:inset 4px 0 #091426}
+  nav button[aria-pressed=true],nav button:hover {background:color-mix(in srgb,var(--ink) 16%,#071121);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  small,button span {display:block;color:var(--ink);font:14px var(--mono);letter-spacing:.08em}
+  button small {font:13px/1.6 'Microsoft YaHei',sans-serif;color:#b6c8da;margin-top:4px}
+  .paper,.study {overflow:auto;scrollbar-width:thin;background:#081224cf;border-block:1px solid #85acd54a}
+  article {padding:clamp(20px,3.2vw,52px)}
+  .heading {display:flex;align-items:center;gap:clamp(18px,2.5vw,40px)}
+  .art {width:clamp(85px,9vw,136px);aspect-ratio:.74;flex:none;padding:6px 6px 6px 11px;color:var(--ink);border-left:4px double;box-shadow:inset 0 0 0 1px currentColor,4px 4px #ffffff36;background:linear-gradient(140deg,#fff1,transparent),color-mix(in srgb,var(--ink) 12%,#061329);display:grid;align-items:center}
+  h2 {font:600 clamp(24px,2.65vw,42px)/1.4 'Songti SC',SimSun,serif;margin:12px 0}
+  .author {font-size:15px;color:#c3d3e7}
+  p {font:clamp(17px,1.4vw,21px)/2.15 'Songti SC',SimSun,serif;letter-spacing:.044em;color:#e6eafa;margin-top:26px;text-align:justify;white-space:pre-line}
+  details {border-top:1px solid #8aa9ce50;margin-top:26px;padding-top:20px}
+  summary {color:var(--ink);cursor:pointer}
+  details p {margin-top:14px}
+  .study {display:block;align-content:center;text-align:center}
+  .empty {padding:36px 0;color:#78d9ff}
+  .empty h2 {font-size:26px;color:white;margin:16px 0 26px}
+  .empty a {display:inline-block;border-bottom:1px solid;padding:4px 0}
+  @media(max-width:760px){
+    .library {grid-template-columns:100%;grid-template-rows:auto 1fr;gap:12px;margin:0}
+    nav {flex-direction:row;gap:8px}
+    nav button {padding:12px;flex:none;gap:8px;font-size:15px}
+    nav {scroll-snap-type:x proximity}
+    nav button {scroll-snap-align:start}
+    button small {display:none}
+    .art {width:66px}
+    h2 {font-size:22px;margin:7px 0}
+    .author,small {font-size:13px}
+    p {font-size:16px;line-height:2;margin-top:20px}
+  }
+  @media(max-height:480px){.library{margin:0}.art{width:62px}article{padding:15px}h2{font-size:21px}}
+</style>

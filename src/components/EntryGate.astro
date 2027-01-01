@@ -1,92 +1,78 @@
 ---
 import Intrusion from './Intrusion.astro'
-import NightScene from './NightScene.astro'
+import City from './City.astro'
+import Signal from '@lucide/astro/icons/signal'
+import Arrow from '@lucide/astro/icons/arrow-right'
 ---
 <dialog open closedby="none" id="entry-gate" role="alertdialog" aria-labelledby="gate-title" aria-describedby="gate-description">
-  <NightScene />
-  <Intrusion />
-  <noscript style="margin:auto;z-index:10;background:#100632;padding:24px">请启用 JavaScript 后刷新页面以确认进入。</noscript>
+  <City/>
+  <Intrusion/>
+  <noscript>请启用 JavaScript 后刷新页面以确认进入。</noscript>
   <div class="frame" hidden>
-    <div class="status">
-      <span><img src="/terminal.svg" alt="" width="32" height="28"/>TaoAOW</span>
-      <span class="code">TAO-001</span>
-    </div>
+    <header>
+      <strong><img src="/terminal.svg" alt="" width="29" height="26"/>TaoAOW</strong>
+      <span><Signal size={18}/> LINK ONLINE</span>
+    </header>
     <div class="content">
-      <div class="warning">
-        <svg width="32" height="28" viewBox="0 0 32 28" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
-          <path fill-rule="evenodd" d="M14 0h4v4h2v4h2v3h2v4h2v3h2v4h2v3h2v3H0v-3h2v-3h2v-4h2v-3h2v-4h2V8h2V4h2zM6 25h20v-3h-2v-4h-2v-3h-2v-4h-2V8h-4v3h-2v4h-2v3H8v4H6z"/>
-          <path d="M15 12h2v7h-2zm0 9h2v2h-2z"/>
+      <div class="eyebrow"><i></i> SYSTEM ACCESS <b> // 001</b></div>
+      <h1 id="gate-title"><span class="sr">TAO OS</span>
+        <svg viewBox="0 0 462 82" aria-hidden="true" fill="currentColor">
+          <g transform="translate(14 2) skewX(-10)" fill-rule="evenodd">
+            <path d="M0 0H82L73 18H50V78H28V18H0ZM63 78 99 0H129L158 78H134L129 64H94L88 78ZM101 47H123L114 19H113Z"/>
+            <path id="ring" d="M165 12 177 0H239L249 10V66L237 78H175L165 68ZM187 22V56L191 60H223L227 56V22L223 18H191Z"/>
+            <g fill="#5cf9ff"><use href="#ring" x="108"/>
+              <path d="M367 12 379 0H448L440 18H392L389 21V29L392 32H435L445 42V66L433 78H362L370 60H419L423 56V50L420 47H377L367 37Z"/>
+            </g>
+          </g>
         </svg>
-        收容警告 <i></i> <span>SYSTEM WARNING</span>
-      </div>
-      <h2 id="gate-title">正在搭建<em>ing</em></h2>
-      <p id="gate-description">本站仍在施工，页面和功能可能随时变动。</p>
-      <button type="button" class="btn primary" disabled>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
-          <path d="M5 0h7v2H5zM3 2h2v6H3zm9 0h2v3h-2zM1 7h15v10H1zM8 10v4h2v-4z" fill-rule="evenodd"/>
-        </svg>
-        确认进入
-        <span aria-hidden="true">»</span>
-      </button>
+      </h1>
+      <p id="gate-description"><span>///</span> 正在搭建<em>ing</em><i></i></p>
+      <button type="button" disabled>进入系统 <small>ENTER</small><Arrow size={24}/></button>
     </div>
-    <div class="end" aria-hidden="true"><i></i> ACCESS LOCKED</div>
+    <footer aria-hidden="true"><span>TAO-001 <i></i> GUEST</span><b></b></footer>
   </div>
 </dialog>
-
 <style>
-  :global(html:has(#entry-gate[open])) { overflow: hidden }
-  :global(body:has(#entry-gate[open]) > :not(#entry-gate)) { visibility: hidden }
-  #entry-gate::backdrop { background: #080521 }
-  #entry-gate[open] {
-    position: fixed; inset: 0; z-index: 100; display: flex;
-    width: 100%; height: 100%; max-width: none; max-height: none;
-    margin: 0; padding: 0; border: 0; overflow: auto; color: #faf8ff; background: #080521;
+  :global(body:has(#entry-gate[open]) > main) { visibility:hidden }
+  #entry-gate::backdrop { background:#010719 }
+  #entry-gate[open] {position:fixed;inset:0;display:flex;isolation:isolate;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;color:#f6ffff;background:#030819}
+  .frame {flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:100%;height:fit-content;padding:clamp(20px,5dvh,64px) 5vw;font: bold clamp(11px,1vw,16px) var(--mono);letter-spacing:.12em}
+  header,footer,header>*,footer span,.eyebrow,p,button {display:flex;align-items:center;gap:12px}
+  header,footer {justify-content:space-between}
+  header strong {font:28px var(--pixel);letter-spacing:0}
+  header span {color:#85f8ff;text-shadow:0 1px 6px #000;gap:8px}
+  .content {padding:40px 0 40px 3vw;align-self:start}
+  .eyebrow {color:#6efbff;letter-spacing:.2em}
+  .eyebrow b {color:#9faecc}
+  .eyebrow i {background:#5cf9ff;width:32px;height:3px;box-shadow:0 0 9px #47e9ff88}
+  .sr {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  h1 {width:min(40vw,700px);margin:clamp(20px,3vh,42px) 0 16px}
+  h1 svg {display:block;filter:drop-shadow(0 4px #404ac9) drop-shadow(0 0 15px #42b4ff55)}
+  p {font:clamp(20px,2vw,34px) var(--pixel);gap:0;letter-spacing:.09em;text-shadow:1px 2px 4px #000}
+  p span {color:#9e8cff;letter-spacing:0;margin-right:13px}
+  em {font-style:normal;color:#65faff;margin-left:5px;letter-spacing:0}
+  p i {width:.42em;height:.84em;background:#66faff;margin-left:6px;animation:cursor 1.1s steps(1) infinite}
+  @keyframes cursor {50%{opacity:.12}}
+  button {position:relative;background:#5ff9ff;color:#00152c;margin-top:clamp(34px,7vh,82px);height:clamp(56px,7.8vh,76px);width:clamp(264px,21vw,340px);padding:0 23px;font:clamp(21px,1.7vw,28px) var(--pixel);-webkit-text-stroke:.5px;letter-spacing:.08em;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:inset 0 -4px #1ba8c5;transition:.18s}
+  button:disabled {visibility:hidden}
+  button small {font:bold 12px var(--mono);-webkit-text-stroke:0;opacity:.73}
+  button svg {margin-left:auto;transition:.2s}
+  button:is(:hover,:focus-visible){background:#ddffff}
+  button:hover svg {transform:translateX(7px)}
+  footer {color:#aabeda}
+  footer i {width:26px;height:1px;background:currentColor}
+  footer b {width:100px;height:15px;background:repeating-linear-gradient(90deg,#acdbff 0 2px,transparent 2px 5px,#acdbff 5px 6px,transparent 6px 9px,#acdbff 9px 12px,transparent 12px 13px)}
+  @media(max-aspect-ratio:1/1){
+    .frame {padding:4dvh 7vw}
+    .content {padding:0 0 6vh;margin-top:auto;width:100%}
+    h1 {width:min(78vw,480px)}
+    button {width:min(100%,360px);margin-top:4dvh}
+    header strong {font-size:23px}
   }
-  #entry-gate :global(.scene) { position: fixed }
-  #entry-gate :global(.scene img) { object-position: 65% center }
-  .frame {
-    position: relative; isolation: isolate; flex: 1; min-height: 100%; height: fit-content;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: clamp(24px,6vh,70px) 7.5vw;
-    background: linear-gradient(90deg,#070321de,#10073674 37%,transparent 64%),
-      linear-gradient(180deg,#08042170,transparent 20%,transparent 77%,#07041bc9);
-  }
-  .status, .status span, .warning, .end { display: flex; align-items: center; gap: 14px }
-  .status { justify-content: space-between; font: 32px/1 var(--pixel); -webkit-text-stroke: .025em }
-  .code, .end, .warning span { font: bold 13px/1 var(--mono); letter-spacing: .14em; -webkit-text-stroke: 0 }
-  .code { text-shadow: 0 1px 5px #0a0033 }
-  .code::before {
-    content: ''; height: 20px; width: 70px;
-    background: repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 6px,transparent 6px 9px,#fff 9px 12px,transparent 12px 13px);
-  }
-  .content { padding: 55px 0 }
-  .warning { font: 24px var(--pixel); color: #ff74ce; text-shadow: 0 0 12px #fc199e70 }
-  .warning i { width: 1px; height: 15px; background: currentColor }
-  .warning svg { filter: drop-shadow(0 0 6px #ff2ca2aa) }
-  h2 {
-    font: clamp(58px,6.7vw,118px)/1.15 var(--pixel); margin: 22px 0 18px;
-    -webkit-text-stroke: .035em; text-shadow: 4px 4px #6816b6,-2px 0 #75ffff;
-  }
-  em { color: #54fcff; font-style: normal; text-shadow: 4px 4px #6332d5; margin-left: .09em }
-  p { color: #e1dff6; font-size: clamp(15px,1.3vw,20px); letter-spacing: .04em; text-shadow: 0 1px 6px #05001a }
-  button { margin-top: 38px; gap: 18px }
-  button span { font-size: 30px; line-height: .75 }
-  .end { color: #c2bde2; font-size: 12px }
-  .end i { width: 104px; height: 12px; background: repeating-linear-gradient(-55deg,#ff63c6 0 6px,transparent 6px 10px) }
-  @media(max-width:760px) {
-    .frame { padding: 28px 6vw; background: linear-gradient(#06031ab0,transparent 22%, transparent 34%,#080524d9 63%,#08051e 100%) }
-    #entry-gate :global(.scene img) { object-position: 79% center; height: 75% }
-    .status { font-size: 24px }
-    .status span { gap: 8px }
-    .status img { width: 26px }
-    .code { font-size: 11px }
-    .code::before { width: 31px; height: 14px }
-    .content { margin-top: auto; padding: max(20vh,80px) 0 7vh }
-    .warning { font-size: 19px; gap: 10px }
-    .warning svg { width: 24px }
-    .warning span, .end { font-size: 10px }
-    h2 { font-size: min(13vw,76px); margin: 16px 0 }
-    p { font-size: clamp(13px,3.55vw,17px); text-wrap: balance }
-    button { width: min(100%,340px); margin-top: 28px }
+  @media(max-height:540px){
+    .frame {padding-block:16px}
+    .content {padding-block:18px}
+    h1 {margin:12px 0;width:min(40vw,70vh)}
+    button {margin-top:20px;height:48px}
   }
 </style>

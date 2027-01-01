@@ -1,5 +1,6 @@
 ---
 import EntryGate from '../components/EntryGate.astro'
+import Shelves from '../components/Shelves.astro'
 import Room from '../components/Room.astro'
 import Desktop from '../components/Desktop.astro'
 import Archive from '../components/Archive.astro'
@@ -18,16 +19,17 @@ const entry = initial && projects[initial]
     <meta name="theme-color" content="#09071c" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{entry ? entry.name + ' · 韬的博客' : '韬的博客 · TaoAOW'}</title>
-    <meta name="description" content={entry?.summary ?? '走进韬的像素房间，在 TAO OS 中浏览晶胞和异形工厂的项目档案。'} />
+    <meta name="description" content={entry?.summary ?? '韬的个人桌面，收录晶胞的开发档案、读书笔记和学习记录。'} />
     <link rel="icon" href="/terminal.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
     <EntryGate />
-    <main data-initial={initial ?? 'room'}>
+    <main data-initial={initial ?? 'desktop'}>
       <Room/>
       <Desktop/>
       <Archive/>
+      <Shelves/>
       <Utilities/>
     </main>
     <script>

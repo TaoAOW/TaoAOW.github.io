@@ -23,22 +23,4 @@ export const archives: Record<ProjectId, Folder[]> = {
       { title: '源码入口', body: '打开晶胞的 GitHub 仓库，查看项目说明、运行方式和当前实现。', source:true },
     ] },
   ],
-  shapez: [
-    { name: '基础资料', summary: projects.shapez.summary, files: [
-      { title: '项目介绍', body: '这是我为开源游戏 shapez.io 做的非官方鸿蒙触控适配。想象一下，只用手指就能从矿点拉出一条传送带，经过加工建筑，把图形送到中心。', cover:true },
-      { title: '第一条生产线', body: '先找到需要的形状，放好开采器，再接一段传送带。等到中心要求的形状需要切割、染色和叠加时，怎么给不同的线路留出空间，就成了新的问题。' },
-    ] },
-    { name: '触控交互', summary: '把鼠标和键盘上的操作，重新安排到一块触摸屏上。', files: [
-      { title: '铺设传送带', body: '选中建造工具后，按住并拖动手指就能连续铺设。与逐格点按相比，一次连续的手势更接近在纸上画出一条生产线。' },
-      { title: '地图与工具', body: '退出工具后，单指拖动可以平移地图，双指可以缩放。旋转、切换、取消集中在屏幕右侧，方便在摆放建筑时快速调整方向。' },
-    ] },
-    { name: '鸿蒙运行', summary: '在 HarmonyOS 中承载游戏及触控逻辑。', files: [
-      { title: '应用结构', body: '鸿蒙应用使用 ArkTS 和 ArkWeb。ArkWeb 加载随应用打包的本地网页资源，触控界面和交互逻辑主要由 JavaScript 与 CSS 实现。' },
-      { title: '存档位置', body: '浏览器和鸿蒙应用分别保存自己的进度。在浏览器测试过一条生产线，再回到应用里，看到的仍然是应用自己的存档。两边不会自动同步。' },
-    ] },
-    { name: '开发档案', summary: '适配工程、构建脚本和上游项目。', files: [
-      { title: '原作与适配', body: 'shapez.io 是流水线玩法的来源。这个个人学习项目聚焦在触摸操作和鸿蒙环境的适配上，方便在手机上搭建自己的生产线。' },
-      { title: '源码入口', body: '适配工程保存在 jingbao 仓库的 shapez-harmony 目录，里面有构建脚本和适配说明。', source:true },
-    ] },
-  ],
 }
