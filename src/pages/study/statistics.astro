@@ -1,0 +1,152 @@
+---
+import {groups} from '../../statistics'
+const chapters=[
+  ['02–08','数据整理与分布',39,'用鸢尾花和人口数据练习缺失值、直方图、长宽表转换，再看相关性如何随时间滚动。'],
+  ['11–17','网络结构',56,'从顶点和边画出网络，比较最短路、连通分量、度和中心性。节点的位置可以改变，连接关系仍然相同。'],
+  ['18–21','图与矩阵',28,'把边写入邻接矩阵。对简单无向图，用度矩阵减去邻接矩阵，得到组合拉普拉斯矩阵 L = D − A。'],
+  ['22–25','从距离到随机游走',6,'用距离阈值连边，从相似度得到网络。把非负边权按行归一化，再观察沿边随机移动时概率分布如何变化。'],
+]
+const links=[['b','a',1],['b','d',2],['d','c',3],['c','b',4],['a','c',5]] as const
+const points={a:[60,40],b:[240,40],c:[60,165],d:[240,165]}
+const nodes=Object.keys(points) as (keyof typeof points)[]
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>应用统计 · TaoAOW</title>
+  <link rel="icon" href="/terminal.svg"/>
+</head>
+<body>
+<header><div><a href="/#study">← 学习记录</a><span>TAO OS　/　STATISTICS</span></div></header>
+<main>
+  <h1>应用统计</h1>
+  <nav aria-label="统计专题">
+    <a href="#book6">数据有道</a>
+    {groups.map(group=><a href={'#'+group.id}>{group.title}</a>)}
+  </nav>
+  <section id="case-book6">
+    <h2>一张图，怎样写成一个矩阵？</h2>
+    <p>《数据有道》的练习里有一张只有四个顶点的边表。行是起点，列是终点。把滑块往右拖，去掉权重较小的边，观察矩阵里哪些数字变成了零。</p>
+    <div class="lab">
+      <svg viewBox="0 0 300 205" role="img" aria-label="四个节点的有向带权图">
+        <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77f6ea"/></marker></defs>
+        {links.map(([u,v,w])=>{
+          const [x,y]=points[u], [a,b]=points[v],len=Math.hypot(a-x,b-y)
+          return <g data-weight={w}>
+            <line x1={x} y1={y} x2={a-22*(a-x)/len} y2={b-22*(b-y)/len} stroke="#77f6ea" stroke-width="2.5" marker-end="url(#tip)"/>
+            <text x={(x+a)/2+(x===a?16:0)} y={(y+b)/2-12}>{w}</text>
+          </g>
+        })}
+        {nodes.map(k=><g transform={'translate('+points[k].join(' ')+')'}><circle r="18" fill="#143656" stroke="#8eafff"/><text y="6">{k}</text></g>)}
+      </svg>
+      <table aria-label="带权邻接矩阵"><thead><tr><th>↘</th>{nodes.map(n=><th scope="col">{n}</th>)}</tr></thead>
+        <tbody>{nodes.map(u=><tr><th scope="row">{u}</th>{nodes.map(v=>{
+          const w=links.find(e=>e[0]===u && e[1]===v)?.[2]||0
+          return <td data-cell={w}>{w}</td>
+        })}</tr>)}</tbody>
+      </table>
+      <label>最低权重 <input type="range" min="1" max="5" value="1"/><output>1 · 5 条边</output></label>
+    </div>
+    <h2>129 份 Notebook 的学习路线</h2>
+    {chapters.map(([no,title,n,desc])=><article><small>CH. {no}　/　{n} 份</small><h3>{title}</h3><p>{desc}</p></article>)}
+    <aside>根据 2026 年 12 月 1 日的本地执行记录，22 个章节目录中的 129 份 Notebook 均已运行通过。第 7 章的第 2、3 份，第 8 章的第 8 份以及第 22 章的第 2 份练习用固定种子生成的模拟行情替代了缺失数据。上方实验取自练习文件 edges_df.csv。</aside>
+  </section>
+  {groups.map(group=><section id={'case-'+group.id} hidden>
+    <h2>{group.subtitle}</h2>
+    <p>{group.intro}</p><aside>{group.source}</aside>
+    <div class="charts">
+      <div class="index" role="group" aria-label={group.title+'图表目录'}>
+        {group.charts.map(([,name],i)=><button aria-pressed={i===0?'true':'false'}><small>{String(i+1).padStart(2,'0')}</small>{name}</button>)}
+      </div>
+      <div aria-live="polite">
+        {group.charts.map(([file,name,desc],i)=><figure hidden={i!==0}>
+          <h3>{name}</h3><p>{desc}</p>
+          <a href={'/stats/'+file+'.png'} target="_blank" rel="noopener"><img src={'/stats/'+file+'.png'} alt={name+'图表'} loading="lazy"/>查看原图 ↗</a>
+        </figure>)}
+      </div>
+    </div>
+  </section>)}
+</main>
+<script>
+  const tabs=document.querySelectorAll<HTMLAnchorElement>('nav a')
+  function select(){
+    const current=[...tabs].find(tab=>tab.hash===location.hash)??tabs[0]
+    tabs.forEach(tab=>{
+      tab.setAttribute('aria-current',String(tab===current))
+      document.getElementById('case-'+tab.hash.slice(1))!.hidden=tab!==current
+    })
+    window.scrollTo(0,0)
+  }
+  window.addEventListener('hashchange',select)
+  select()
+  const slider=document.querySelector('input')!
+  function redraw(){
+    const n=slider.valueAsNumber
+    let count=0
+    document.querySelectorAll<SVGGElement>('[data-weight]').forEach(edge=>{
+      const show=Number(edge.dataset.weight)>=n
+      edge.style.display=show?'':'none'
+      if(show)count++
+    })
+    document.querySelectorAll<HTMLTableCellElement>('[data-cell]').forEach(cell=>{
+      const w=Number(cell.dataset.cell)
+      cell.classList.toggle('on',w>=n)
+      cell.textContent=String(w>=n?w:0)
+    })
+    document.querySelector('output')!.value=n+' · '+count+' 条边'
+  }
+  slider.oninput=redraw
+  redraw()
+  document.querySelectorAll('.charts').forEach(group=>{
+    const buttons=group.querySelectorAll('button'), figures=group.querySelectorAll('figure')
+    buttons.forEach((btn,i)=>btn.onclick=()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+      figures.forEach((f,j)=>f.hidden=i!==j)
+      btn.scrollIntoView({block:'nearest',inline:'nearest'})
+    })
+  })
+</script>
+</body>
+</html>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#061124;color:#edf5ff;font:16px/1.8 "Microsoft YaHei",sans-serif;color-scheme:dark}
+  header{background:#091a33;border-block-end:1px solid #273f59}
+  header div,main{margin:auto;width:min(1120px,91vw)}
+  header div,nav,label{display:flex;align-items:center;gap:14px}
+  header div{height:64px;justify-content:space-between}
+  a{color:#75efe9;text-decoration:none}a:hover{text-decoration:underline}
+  span,small{letter-spacing:.1em;font:13px monospace;color:#a5bded}
+  main{padding-bottom:60px}
+  h1{font-size:clamp(32px,4vw,54px);margin:24px 0 10px}
+  h2{font-size:clamp(22px,2.3vw,30px);margin:28px 0 6px}
+  h3{font-size:21px;margin:0}
+  p{max-width:50em;color:#c9d7ea;margin:6px 0 18px}
+  nav{border-bottom:1px solid #38516e;gap:clamp(18px,4vw,42px)}
+  nav a{color:#bdcde6;padding:8px 0 12px}
+  nav a[aria-current=true]{color:#7dfdf8;box-shadow:inset 0 -3px}
+  .lab,.charts{display:grid;align-items:center;grid-template-columns:1fr 1fr;background:#0b1e35;border:1px solid #314b67;padding:clamp(14px,3vw,32px);gap:24px}
+  svg{width:100%;max-height:250px}
+  text{text-anchor:middle;fill:white;font:bold 16px monospace}
+  table{margin:auto;border-spacing:4px;font:17px monospace;text-align:center}
+  td,th{height:38px;width:46px;color:#b5c7ef}td{background:#122942;color:#7293bc}
+  .on{color:#78fff0;background:#145161}
+  label{grid-column:1/-1;justify-content:center;font-size:14px}
+  input{width:40%;accent-color:#70eeda}output{color:#88fff4;white-space:nowrap}
+  article{border-top:1px solid #263c56;padding:16px 0}
+  aside{font-size:14px;color:#afbfd8;border-left:2px solid #b5a1ff;padding:6px 14px;margin-bottom:24px}
+  .charts{align-items:start;grid-template-columns:238px minmax(0,1fr)}
+  .index{display:flex;flex-direction:column;gap:5px}
+  button{border:0;background:#112a46;text-align:left;padding:12px;color:#c2d8f5;cursor:pointer;font:15px "Microsoft YaHei",sans-serif;white-space:nowrap}
+  button:hover,button[aria-pressed=true]{background:#195164;color:#82fff7}
+  button small{margin-right:9px}figure{margin:0}img{width:100%;display:block;margin-bottom:12px}
+  @media(max-width:760px){
+    .lab,.charts{grid-template-columns:minmax(0,1fr);gap:12px}
+    .index{flex-direction:row;overflow:auto;scrollbar-width:thin;padding:4px}
+    svg{max-height:180px}td,th{height:30px;width:38px}
+    header span{font-size:11px}label{gap:7px}
+    nav a{font-size:15px}
+  }
+</style>

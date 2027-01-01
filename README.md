@@ -19,7 +19,9 @@ Astro 静态站点。首次访问时，约两秒的红色预警在 99% 处破碎
 | 位置 | 用途 |
 | --- | --- |
 | `src/data.ts` | 项目摘要和仓库链接 |
-| `src/shelves.ts` 和 `src/components/Shelves.astro` | 书架、对读笔记和学习记录。向 studies 数组添加含 title 和 note 的对象即可更新学习区 |
+| `src/shelves.ts` 和 `src/components/Shelves.astro` | 书架、对读笔记和学习主题 |
+| `src/components/Study.astro` 和 `src/pages/study/` | 学习入口和独立页面。高代知识库在 `src/scripts/algebra.js`，统计笔记和插图在 `src/statistics.ts`、`public/stats/` |
+| `src/notes/water.md` 和 `src/pages/projects/jingbao/water.astro` | 红色开发随笔，独立阅读，不参与十二份技术档案的进度统计 |
 | `src/components/City.astro` 和 `src/components/Terrain.astro` | 城市背景和动态像素峡谷 |
 | `src/archive.ts` | 项目的文件夹、文件标题和正文 |
 | `src/components/EntryGate.astro` 和 `Intrusion.astro` | 确认画面、开场警告 |

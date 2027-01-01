@@ -1,0 +1,43 @@
+---
+import '../../styles/algebra.css'
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#061423"/>
+  <title>高等代数 · 学习地图 · TaoAOW</title>
+  <link rel="icon" href="/terminal.svg"/>
+</head>
+<body>
+<header><div><b>高等代数　<span style="color:#67e2f5">∕</span>　学习地图</b><a id="return-study" href="/#study">← 学习记录</a><div class="row"><button id="atlasTab">教材全图</button><button id="basicTab">入门路线</button><button id="toggle">继续入门课</button></div></div></header>
+<main>
+<aside><div class="row mini"><span>答对的节点</span><span id="score"></span></div><progress></progress><nav></nav></aside>
+<article id="lesson">
+  <div class="row"><div class="tag" id="part"></div><div id="deps" class="mini"></div></div>
+  <h1 id="heading"></h1><p class="lead" id="question"></p>
+  <div class="paper">
+    <div class="cols">
+      <section class="text"><h3>定义</h3><p id="def"></p><div class="eq" id="formula"></div>
+      <h3>为什么</h3><p id="why"></p><h3>例子</h3><p id="example"></p></section>
+      <section class="experiment">
+        <div class="row"><h3 id="labName"></h3><small id="hint"></small></div>
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交互实验"></svg>
+        <div id="result" aria-live="polite"></div><div id="ctrl"></div>
+      </section>
+    </div>
+    <div class="quiz"><div class="mini">自己试一题</div><h3 id="ask"></h3><div id="answers"></div><div id="feedback" aria-live="polite"></div></div>
+    <div id="bridge"></div>
+    <footer><button id="back">← 上一节</button><button id="next" class="main">下一节 →</button></footer>
+  </div>
+  <p class="mini" id="save"></p>
+</article>
+<article id="map" hidden></article>
+<article id="atlas" hidden></article>
+</main>
+<script>
+  import '../../scripts/algebra.js'
+</script>
+</body>
+</html>

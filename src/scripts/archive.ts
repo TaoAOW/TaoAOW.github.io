@@ -96,6 +96,7 @@ export function setupArchive(panel: HTMLElement) {
   prev.onclick = () => select(current-1)
   next.onclick = () => select(current+1)
   panel.addEventListener('keydown', e => {
+    if (e.target instanceof HTMLInputElement) return
     if (!['ArrowRight','ArrowLeft'].includes(e.key) || e.altKey || e.metaKey) return
     e.preventDefault()
     select(current + (e.key === 'ArrowRight' ? 1 : -1),true)

@@ -27,4 +27,7 @@ export const books:Book[] = [
   },
 ]
 
-export const studies:{ title:string; note:string }[] = []
+export const studies = [
+  {title:'高等代数',url:'/study/algebra/',id:'algebra',desc:'从一支箭头出发，拖动向量、改变坐标，再看矩阵怎样改变整个平面。',main:'教材全图',extra:'入门路线',link:'?mode=intro'},
+  {title:'应用统计',url:'/study/statistics/',id:'statistics',desc:'从一条边到一张网络，再用就业时间序列和公司面板练习抽样、回归与降维。',main:'数据有道',extra:'分析图册',link:'#employment'},
+]

@@ -6,7 +6,8 @@ import Left from '@lucide/astro/icons/chevron-left'
 import Right from '@lucide/astro/icons/chevron-right'
 import ScreenBar from './ScreenBar.astro'
 import { projects } from '../data'
-import { archives, type ProjectId } from '../archive'
+import BridgePlot from './BridgePlot.astro'
+import { archives, revision, type ProjectId } from '../archive'
 import '../styles/archive.css'
 ---
 {(Object.keys(archives) as ProjectId[]).map(id => {
@@ -41,6 +42,7 @@ import '../styles/archive.css'
         <div class="dossier" data-dossier={i} hidden={i!==0}>
           <div class="files" role="group" aria-label={group.name}>
             <button class="overview" aria-pressed="true">{group.name}</button>
+            {group.name==='开发档案' && <a class="essay" href="/projects/jingbao/water/">开发随笔 · 看不见的水 <External size={16}/></a>}
             {group.files.map(file =>
               <button class="file" aria-pressed="false" data-file={id+'/'+group.name+'/'+file.title}>
                 <File size={17}/>{file.title}<b class="new">新</b>
@@ -57,9 +59,16 @@ import '../styles/archive.css'
             {group.files.map(file =>
               <article hidden>
                 <h2>{file.title}</h2>
-                <p>{file.body}</p>
+                {file.body.map((text,k)=><Fragment>
+                  <p>{text}</p>
+                  {file.demo && k===1 && <BridgePlot/>}
+                </Fragment>)}
                 {file.cover && <div class="cover"><Terrain/></div>}
                 {file.source && <a class="source" href={project.url} target="_blank" rel="noreferrer">查看 GitHub 源码<External size={18}/></a>}
+                <div class="references">
+                  {file.refs.map(([path,label])=><a href={project.url+'/blob/'+revision+'/'+path} title={path} target="_blank" rel="noreferrer">{label}<External size={14}/></a>)}
+                  {file.topic && <a href={'/study/algebra/?topic='+file.topic[0]} target="_blank" rel="noreferrer">高代 · {file.topic[1]}<External size={14}/></a>}
+                </div>
                 <button class="continue">下一份档案<Right size={17}/></button>
               </article>
             )}
