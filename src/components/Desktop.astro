@@ -14,18 +14,15 @@ import {books,studies} from '../shelves'
     <span class="status">访客模式 <time></time></span>
   </header>
   <nav aria-label="桌面应用">
-    <div class="mainfile">
-      <a class="project" href="#jingbao" aria-label="打开晶胞项目档案">
-        <div class="title"><i></i> 晶胞.exe <small>PROJECT / 01</small></div>
-        <Terrain/>
-        <div class="body">
-          <h1>晶胞 <small>JINGBAO</small></h1>
-          <p>{projects.jingbao.summary}</p>
-          <div class="launch">打开档案 <Arrow size={20}/> <span>已阅 <b data-progress="jingbao">0%</b></span></div>
-        </div>
-      </a>
-      <a class="dispatch" href="/projects/jingbao/water/"><b>开发随笔</b>看不见的水<Arrow size={18}/></a>
-    </div>
+    <a class="mainfile" href="#jingbao" aria-label="打开晶胞项目档案">
+      <div class="title"><i></i> 晶胞.exe <small>PROJECT / 01</small></div>
+      <Terrain/>
+      <div class="body">
+        <h1>晶胞 <small>JINGBAO</small></h1>
+        <p>{projects.jingbao.summary}</p>
+        <div class="launch">打开档案 <Arrow size={20}/> <span>已阅 <b data-progress="jingbao">0%</b></span></div>
+      </div>
+    </a>
     <div class="folders">
       <a href="#books"><span><AppGlyph name="books"/></span><strong>我的书架</strong><small>{books.length} 本书</small></a>
       <a href="#study"><span><AppGlyph name="study"/></span><strong>学习记录</strong><small>{studies.length ? studies.length+' 个主题' : '待更新'}</small></a>
@@ -48,12 +45,7 @@ import {books,studies} from '../shelves'
   time {font:18px var(--mono);border-left:1px solid #aad3ff88;padding-left:15px}
   nav {display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(100%,1350px);gap:4vw;padding:20px 3vw 36px}
   .mainfile {width:min(46vw,580px,73dvh);background:#031127ed;border:1px solid #6088b1;box-shadow:6px 7px #01081f9c;transition:.22s}
-  .project {display:block}
-  .dispatch {display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#4c111e,#200e1f);color:#ff9898;border-top:1px solid #d54953;font-weight:700;padding:11px 5%}
-  .dispatch b {padding:3px 7px;background:#ff5260;color:#200510;letter-spacing:.06em;font-size:13px}
-  .dispatch :global(svg) {margin-left:auto}
-  .dispatch:is(:hover,:focus-visible) {background:#651b2b;color:#fff}
-  .mainfile:is(:hover,:focus-within) {border-color:#6bfaff;transform:translateY(-4px);box-shadow:0 0 28px #337eef55}
+  .mainfile:is(:hover,:focus-visible) {border-color:#6bfaff;transform:translateY(-4px);box-shadow:0 0 28px #337eef55}
   .title {padding:9px 18px;font:18px var(--pixel);border-bottom:1px solid #8dedff45}
   small {font:12px var(--mono);letter-spacing:.12em;color:#a2c1e4}
   .title small,.launch span {margin-left:auto}

@@ -119,12 +119,12 @@
   .dossier { min-height:245px }
 }
 
-.files .essay {display:flex;align-items:center;gap:6px;border-left:3px solid #ff4655;background:#451526;color:#ff9b9e;padding:12px;font-weight:700}
-.files .essay:is(:hover,:focus-visible) {background:#702234;color:white}
+.files .essay {display:flex;align-items:center;gap:6px;border-left:1px solid #bde4ff55;color:#b0e9ff;padding:13px 18px;font-weight:500;font-size:clamp(15px,1.35vw,19px);margin-left:10px}
+.files .essay:is(:hover,:focus-visible) {background:#aadbff1a;color:white}
 .reader {min-height:0;min-width:0}
 .reader .references {display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid var(--edge);padding:12px 0}
 .reader .references a {font-size:14px;padding:4px 0;margin:0;color:#a3f5ff}
 @media(max-width:670px) {
-  .files .essay {font-size:14px;padding:6px}
+  .files .essay {font-size:14px;padding:7px;margin:0;border:0}
   .dossier {min-height:365px}
 }
