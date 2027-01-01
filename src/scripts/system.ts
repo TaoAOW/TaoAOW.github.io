@@ -25,9 +25,10 @@ function updateLog() {
 
 function show() {
   const hash = location.hash.slice(1)
-  const id = views.has(hash) ? hash : hash ? 'desktop' : main.dataset.initial!
+  const id = views.has(hash) ? hash : main.dataset.initial!
   if (current === id) return
   const view = views.get(id)!
+  document.querySelector('#enter-label')!.textContent = id === 'room' ? '进入房间' : '进入系统'
   const previous = current
   current = id
   transition?.cancel()
