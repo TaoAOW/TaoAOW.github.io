@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets'
+import External from '@lucide/astro/icons/arrow-up-right'
+import File from '@lucide/astro/icons/file-text'
+import Left from '@lucide/astro/icons/chevron-left'
+import Right from '@lucide/astro/icons/chevron-right'
+import ScreenBar from './ScreenBar.astro'
+import { projects } from '../data'
+import { archives, type ProjectId } from '../archive'
+import '../styles/archive.css'
+---
+{(Object.keys(archives) as ProjectId[]).map(id => {
+  const project = projects[id]
+  const groups = archives[id]
+  return (
+    <section class="archive panel" data-view={id} tabindex="-1" hidden aria-label={project.name+'项目档案'}>
+      <ScreenBar name={id} title={project.name+'.exe'}/>
+      <div class="shelf">
+        <div class="tray" role="group" aria-label="项目文件夹">
+          {groups.map((group,i) =>
+            <button class="folder" aria-pressed={i===0?'true':'false'} data-folder={i}>
+              <span class="folder-name">{group.name}<b class="new">新</b></span>
+              <span class="sheets" aria-hidden="true">
+                {[0,1,2,3,4,5,6].map(n => <i style={'--n:'+n}></i>)}
+                <svg viewBox="0 0 64 52" fill="currentColor">
+                  <path d="M3 12V7Q3 3 8 3H24L30 9H56Q61 9 61 14H3Z"/>
+                  <rect x="3" y="17" width="58" height="32" rx="4"/>
+                </svg>
+              </span>
+            </button>
+          )}
+        </div>
+        <button class="step prev" aria-label="上一个文件夹"><Left/></button>
+        <button class="step next" aria-label="下一个文件夹"><Right/></button>
+      </div>
+      <div class="meter" role="progressbar" aria-label="档案阅览进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="track"><i></i></div>
+        <span>阅览进度 <strong>0%</strong></span>
+      </div>
+      {groups.map((group,i) =>
+        <div class="dossier" data-dossier={i} hidden={i!==0}>
+          <div class="files" role="group" aria-label={group.name}>
+            <button class="overview" aria-pressed="true">{group.name}</button>
+            {group.files.map(file =>
+              <button class="file" aria-pressed="false" data-file={id+'/'+group.name+'/'+file.title}>
+                <File size={17}/>{file.title}<b class="new">新</b>
+              </button>
+            )}
+          </div>
+          <div class="reader" aria-live="polite" tabindex="0">
+            <article>
+              <h2>{group.name}</h2>
+              <p>{group.summary}</p>
+              {i===0 && <div class="tech">{project.tags.map(tag=><span>{tag}</span>)}</div>}
+              <button class="begin">阅读「{group.files[0].title}」<Right size={17}/></button>
+            </article>
+            {group.files.map(file =>
+              <article hidden>
+                <h2>{file.title}</h2>
+                <p>{file.body}</p>
+                {file.cover && <Image class="cover" src={project.image} alt={project.alt} width={1100} quality={86} loading="lazy"/>}
+                {file.source && <a class="source" href={project.url} target="_blank" rel="noreferrer">查看 GitHub 源码<External size={18}/></a>}
+                <button class="continue">下一份档案<Right size={17}/></button>
+              </article>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  )
+})}

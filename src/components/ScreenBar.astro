@@ -1,0 +1,11 @@
+---
+import Back from '@lucide/astro/icons/corner-up-left'
+import AppGlyph from './AppGlyph.astro'
+interface Props { name: string; title: string }
+const {name,title} = Astro.props
+---
+<header class="screen-bar">
+  <span class="mini"><AppGlyph name={name}/></span>
+  <div><small>TAO OS</small><h1>{title}</h1></div>
+  <a class="back" href="#desktop"><Back size={23}/><span>返回桌面</span></a>
+</header>

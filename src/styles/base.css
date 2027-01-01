@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --pixel:'Fusion Pixel 12px Proportional SC', 'Microsoft YaHei', sans-serif;
+  --mono:'Cascadia Mono', Consolas, monospace;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p { margin:0 }
+body { font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif; line-height:1.6 }
+a { color:inherit; text-decoration:none }
+button { color:inherit; font:inherit; cursor:pointer; background:none; border:0; padding:0 }
+button:disabled { cursor:default }
+:focus-visible { outline:2px solid #b5faff; outline-offset:4px }
+svg { flex:none }
+img { display:block; max-width:100% }
+.btn.primary {
+  display:inline-flex; align-items:center; justify-content:center; position:relative;
+  background:#66faff; color:#10092c; padding:0 30px; gap:14px; min-height:54px;
+  font:23px/1 var(--pixel); -webkit-text-stroke:.45px; border:0;
+  box-shadow:inset 0 -4px #0cbbce,inset 0 3px #cbffff;
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  transition:transform .2s,background .2s;
+}
+.btn.primary:hover { background:#a6ffff; transform:translateY(-3px) }
+.btn.primary:focus-visible { box-shadow:inset 0 0 0 4px #ff68ce }
+.btn.primary:active { transform:translateY(1px) }

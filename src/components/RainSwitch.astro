@@ -1,0 +1,69 @@
+<button id="rain-sound" type="button" aria-pressed="false" aria-label="环境雨声" title="开启雨声">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="label">雨声</span>
+  <span class="state">OFF</span>
+</button>
+<script>
+  const control = document.querySelector<HTMLButtonElement>('#rain-sound')!
+  const state = control.querySelector('.state')!
+  let context: AudioContext | undefined
+  function createRain() {
+    const audio = new AudioContext()
+    const buffer = audio.createBuffer(2, audio.sampleRate * 6, audio.sampleRate)
+    for (let c = 0; c < 2; c++) {
+      const data = buffer.getChannelData(c)
+      let drop = 0
+      for (let i = 0; i < data.length; i++) {
+        drop = Math.random() < .0008 ? Math.random() * .6 : drop * .996
+        data[i] = (Math.random() * 2 - 1) * (.22 + drop)
+      }
+    }
+    const source = audio.createBufferSource()
+    source.buffer = buffer
+    source.loop = true
+    const filter = audio.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = 1650
+    const gain = audio.createGain()
+    gain.gain.value = 0
+    gain.gain.linearRampToValueAtTime(.48, audio.currentTime + .65)
+    source.connect(filter).connect(gain).connect(audio.destination)
+    source.start()
+    return audio
+  }
+  control.onclick = async () => {
+    try {
+      const on = control.getAttribute('aria-pressed') !== 'true'
+      context ??= createRain()
+      if (on) await context.resume()
+      else await context.suspend()
+      control.setAttribute('aria-pressed', String(on))
+      control.title = on ? '关闭雨声' : '开启雨声'
+      state.textContent = on ? 'ON' : 'OFF'
+    } catch {
+      state.textContent = '不可用'
+      control.disabled = true
+    }
+  }
+</script>
+<style>
+  button {
+    position: absolute; bottom: 26px; right: max(6vw,(100vw - 1340px)/2);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 40px; padding: 0 15px; color: #fff; background: #0b0827d9;
+    border: 1px solid #b898ff9c; font-size: 14px;
+  }
+  button:hover, button[aria-pressed=true] { border-color: #62faff }
+  .state { font: bold 12px var(--mono); color: #c3bed8 }
+  [aria-pressed=true] .state { color: #5dfcff }
+  .bars { display: flex; align-items: center; gap: 2px; height: 16px }
+  i { background: #62faff; width: 2px; height: 7px }
+  i:nth-child(2) { height: 14px; animation-delay: -.35s }
+  i:nth-child(3) { height: 9px; animation-delay: -.1s }
+  i:nth-child(4) { height: 16px; animation-delay: -.24s }
+  [aria-pressed=true] i { animation-name: wave; animation-duration: .55s; animation-iteration-count: infinite; animation-direction: alternate }
+  @keyframes wave { to { transform: scaleY(.28) } }
+  @media(max-width:760px) {
+    button { bottom: auto; top: 18px; padding: 0 12px; gap: 7px }
+  }
+</style>

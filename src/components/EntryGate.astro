@@ -1,183 +1,92 @@
+---
+import Intrusion from './Intrusion.astro'
+import NightScene from './NightScene.astro'
+---
 <dialog open closedby="none" id="entry-gate" role="alertdialog" aria-labelledby="gate-title" aria-describedby="gate-description">
-  <div class="panel">
-    <div class="stripe"></div>
+  <NightScene />
+  <Intrusion />
+  <noscript style="margin:auto;z-index:10;background:#100632;padding:24px">请启用 JavaScript 后刷新页面以确认进入。</noscript>
+  <div class="frame" hidden>
     <div class="status">
-      <strong>收容警告<span>CONTAINMENT ALERT</span></strong>
+      <span><img src="/terminal.svg" alt="" width="32" height="28"/>TaoAOW</span>
       <span class="code">TAO-001</span>
     </div>
     <div class="content">
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor">
-          <circle r="94" stroke-dasharray="1 5.15" stroke-width="5" opacity=".55"/>
-          <circle r="86" opacity=".65"/>
-          {[0,120,240].map(angle => (
-            <g transform={'rotate(' + angle + ')'}>
-              <path d="M19 -68A71 71 0 0 1 69 18" stroke-width="7"/>
-              <path d="M-5 -92H5V-75H15L0 -58L-15 -75H-5Z" fill="currentColor" stroke="none"/>
-            </g>
-          ))}
-          <path d="M0 -46 48 38H-48Z" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M-5 -16H5L3 11H-3Z" fill="currentColor"/>
-          <circle cy="22" r="4.5" fill="currentColor"/>
+      <div class="warning">
+        <svg width="32" height="28" viewBox="0 0 32 28" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill-rule="evenodd" d="M14 0h4v4h2v4h2v3h2v4h2v3h2v4h2v3h2v3H0v-3h2v-3h2v-4h2v-3h2v-4h2V8h2V4h2zM6 25h20v-3h-2v-4h-2v-3h-2v-4h-2V8h-4v3h-2v4h-2v3H8v4H6z"/>
+          <path d="M15 12h2v7h-2zm0 9h2v2h-2z"/>
         </svg>
+        收容警告 <i></i> <span>SYSTEM WARNING</span>
       </div>
       <h2 id="gate-title">正在搭建<em>ing</em></h2>
       <p id="gate-description">本站仍在施工，页面和功能可能随时变动。</p>
-      <button type="button" autofocus disabled>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <rect x="4" y="11" width="16" height="11" rx="2"/>
-          <path d="M7 11V7a5 5 0 0 1 10 0M12 15v3"/>
+      <button type="button" class="btn primary" disabled>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M5 0h7v2H5zM3 2h2v6H3zm9 0h2v3h-2zM1 7h15v10H1zM8 10v4h2v-4z" fill-rule="evenodd"/>
         </svg>
         确认进入
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-          <path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>
-        </svg>
+        <span aria-hidden="true">»</span>
       </button>
-      <noscript>请启用 JavaScript 后刷新页面以确认进入。</noscript>
     </div>
-    <div class="stripe"></div>
+    <div class="end" aria-hidden="true"><i></i> ACCESS LOCKED</div>
   </div>
 </dialog>
-<script is:inline>
-  (() => {
-    const gate = document.getElementById('entry-gate')
-    const confirm = gate.querySelector('button')
-    const key = 'tao-construction-confirmed'
-    gate.removeAttribute('open')
-    try {
-      if (sessionStorage.getItem(key) === 'yes') return
-    } catch {}
-    gate.addEventListener('cancel', event => event.preventDefault())
-    gate.addEventListener('keydown', event => {
-      if (event.key === 'Escape') event.preventDefault()
-    })
-    confirm.disabled = false
-    confirm.addEventListener('click', () => {
-      try { sessionStorage.setItem(key, 'yes') } catch {}
-      gate.close()
-    })
-    gate.showModal()
-  })()
-</script>
+
 <style>
   :global(html:has(#entry-gate[open])) { overflow: hidden }
   :global(body:has(#entry-gate[open]) > :not(#entry-gate)) { visibility: hidden }
-  #entry-gate::backdrop { background: #08090b }
+  #entry-gate::backdrop { background: #080521 }
   #entry-gate[open] {
-    --red: #ff4540;
-    --edge: clamp(12px, 4vw, 32px);
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: flex;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: var(--edge);
-    border: 0;
-    overflow: auto;
-    color: #faf7f2;
-    background:
-      radial-gradient(ellipse, transparent 32%, #07080be6 90%),
-      linear-gradient(#ff81730a 1px, transparent 1px) center / 44px 44px,
-      linear-gradient(90deg, #ff81730a 1px, transparent 1px) center / 44px 44px,
-      radial-gradient(ellipse, #501a1b, #0b0c0f 68%);
+    position: fixed; inset: 0; z-index: 100; display: flex;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 0; border: 0; overflow: auto; color: #faf8ff; background: #080521;
   }
-  .panel {
-    position: relative;
-    margin: auto;
-    width: min(100%, 680px);
-    border: 1px solid #61403f;
-    background: radial-gradient(ellipse at 50% 36%, #2b1416, transparent 60%), #101114;
-    box-shadow: 0 28px 100px #0009, 0 0 72px #ff21100c;
-    text-align: center;
+  #entry-gate :global(.scene) { position: fixed }
+  #entry-gate :global(.scene img) { object-position: 65% center }
+  .frame {
+    position: relative; isolation: isolate; flex: 1; min-height: 100%; height: fit-content;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(24px,6vh,70px) 7.5vw;
+    background: linear-gradient(90deg,#070321de,#10073674 37%,transparent 64%),
+      linear-gradient(180deg,#08042170,transparent 20%,transparent 77%,#07041bc9);
   }
-  .panel::before, .panel::after {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--red) 0 0) left top / 24px 3px,
-      linear-gradient(var(--red) 0 0) left top / 3px 24px,
-      linear-gradient(var(--red) 0 0) right top / 24px 3px,
-      linear-gradient(var(--red) 0 0) right top / 3px 24px;
-    background-repeat: no-repeat;
-  }
-  .panel::after { transform: rotate(180deg) }
-  .stripe {
-    height: clamp(10px, 1.8vh, 16px);
-    background: repeating-linear-gradient(-54deg, #e5342e 0 16px, #110f11 16px 32px);
-  }
-  .status, .status strong, .code, .seal, button { display: flex; align-items: center }
-  .status {
-    padding: clamp(10px, 2vh, 16px) var(--edge);
-    border-bottom: 1px solid #ffffff1f;
-    justify-content: space-between;
-    font: bold 13px/1.5 var(--mono);
-    letter-spacing: .1em;
-  }
-  .status strong { color: #ff615c; letter-spacing: .18em; font-size: 14px; gap: 10px }
-  .status strong::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 10px var(--red);
-  }
-  .status strong span { font-size: 12px; letter-spacing: .12em }
-  .code { color: #c8bebd; gap: 12px }
+  .status, .status span, .warning, .end { display: flex; align-items: center; gap: 14px }
+  .status { justify-content: space-between; font: 32px/1 var(--pixel); -webkit-text-stroke: .025em }
+  .code, .end, .warning span { font: bold 13px/1 var(--mono); letter-spacing: .14em; -webkit-text-stroke: 0 }
+  .code { text-shadow: 0 1px 5px #0a0033 }
   .code::before {
-    content: '';
-    width: 62px;
-    height: 17px;
-    background: repeating-linear-gradient(90deg,#958787 0 1px, transparent 1px 4px,#958787 4px 7px,transparent 7px 9px,#958787 9px 11px,transparent 11px 12px);
+    content: ''; height: 20px; width: 70px;
+    background: repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 6px,transparent 6px 9px,#fff 9px 12px,transparent 12px 13px);
   }
-  .content { padding: clamp(24px, 5vh, 44px) var(--edge) clamp(32px, 6vh, 56px) }
-  .seal { justify-content: center; gap: 5%; color: var(--red) }
-  .seal svg { width: clamp(106px, min(39vw, 23vh), 192px); filter: drop-shadow(0 0 16px #ff2c2840) }
-  .seal::before, .seal::after {
-    content: '';
-    width: 22%;
-    height: 7px;
-    background: linear-gradient(90deg,transparent,#e04b45) left center/100% 1px no-repeat,
-      linear-gradient(#e04b45 0 0) right center/2px 7px no-repeat;
-  }
-  .seal::after { transform: rotate(180deg) }
+  .content { padding: 55px 0 }
+  .warning { font: 24px var(--pixel); color: #ff74ce; text-shadow: 0 0 12px #fc199e70 }
+  .warning i { width: 1px; height: 15px; background: currentColor }
+  .warning svg { filter: drop-shadow(0 0 6px #ff2ca2aa) }
   h2 {
-    margin: clamp(16px, 3vh, 28px) 0 12px;
-    font-size: clamp(30px, 11.2vw, 76px);
-    font-weight: 900;
-    line-height: 1.22;
-    letter-spacing: .04em;
-    -webkit-text-stroke: .025em;
+    font: clamp(58px,6.7vw,118px)/1.15 var(--pixel); margin: 22px 0 18px;
+    -webkit-text-stroke: .035em; text-shadow: 4px 4px #6816b6,-2px 0 #75ffff;
   }
-  em {
-    color: var(--red);
-    font: italic 900 .94em/1 var(--mono);
-    letter-spacing: -.045em;
-    margin-left: .06em;
+  em { color: #54fcff; font-style: normal; text-shadow: 4px 4px #6332d5; margin-left: .09em }
+  p { color: #e1dff6; font-size: clamp(15px,1.3vw,20px); letter-spacing: .04em; text-shadow: 0 1px 6px #05001a }
+  button { margin-top: 38px; gap: 18px }
+  button span { font-size: 30px; line-height: .75 }
+  .end { color: #c2bde2; font-size: 12px }
+  .end i { width: 104px; height: 12px; background: repeating-linear-gradient(-55deg,#ff63c6 0 6px,transparent 6px 10px) }
+  @media(max-width:760px) {
+    .frame { padding: 28px 6vw; background: linear-gradient(#06031ab0,transparent 22%, transparent 34%,#080524d9 63%,#08051e 100%) }
+    #entry-gate :global(.scene img) { object-position: 79% center; height: 75% }
+    .status { font-size: 24px }
+    .status span { gap: 8px }
+    .status img { width: 26px }
+    .code { font-size: 11px }
+    .code::before { width: 31px; height: 14px }
+    .content { margin-top: auto; padding: max(20vh,80px) 0 7vh }
+    .warning { font-size: 19px; gap: 10px }
+    .warning svg { width: 24px }
+    .warning span, .end { font-size: 10px }
+    h2 { font-size: min(13vw,76px); margin: 16px 0 }
+    p { font-size: clamp(13px,3.55vw,17px); text-wrap: balance }
+    button { width: min(100%,340px); margin-top: 28px }
   }
-  p { color: #c8c3c3; font-size: clamp(14px, 3.6vw, 17px); text-wrap: balance }
-  button {
-    justify-content: center;
-    gap: 14px;
-    margin: clamp(24px, 5vh, 42px) auto 0;
-    width: min(100%, 340px);
-    height: clamp(50px, 8vh, 62px);
-    color: #130909;
-    background: var(--red);
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: .15em;
-    clip-path: polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
-  }
-  button:hover { background: #ff6962 }
-  button:focus-visible { box-shadow: inset 0 0 0 3px #ffeae5 }
-  button:active { transform: translateY(2px) }
-  @media (max-width: 540px) { .status strong span { display: none } }
-  @media (max-width: 350px) { .code::before { display: none } }
 </style>

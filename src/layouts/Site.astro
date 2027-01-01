@@ -1,104 +1,37 @@
 ---
-import House from '@lucide/astro/icons/house'
-import Boxes from '@lucide/astro/icons/boxes'
 import EntryGate from '../components/EntryGate.astro'
-import Moon from '@lucide/astro/icons/moon'
-import Sun from '@lucide/astro/icons/sun'
-import Menu from '@lucide/astro/icons/menu'
-import X from '@lucide/astro/icons/x'
-import ArrowUp from '@lucide/astro/icons/arrow-up'
-import { profile } from '../data'
+import Room from '../components/Room.astro'
+import Desktop from '../components/Desktop.astro'
+import Archive from '../components/Archive.astro'
+import Utilities from '../components/Utilities.astro'
+import { projects } from '../data'
 import '@fontsource/fusion-pixel-12px-proportional-sc'
 import '../styles/site.css'
-
-interface Props { title?: string; description?: string; section?: string }
-const { title, description = '韬的博客，记录晶胞、异形工厂和写代码时的发现。', section = 'home' } = Astro.props
-const links = [
-  ['home', '首页', '/#top', House],
-  ['projects', '项目', '/#projects', Boxes],
-] as const
+interface Props { initial?: keyof typeof projects }
+const { initial } = Astro.props
+const entry = initial && projects[initial]
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <meta name="theme-color" content="#09071c" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title ? title + ' · 韬的博客' : '韬的博客 · TaoAOW'}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" href="/fox.svg" />
+    <title>{entry ? entry.name + ' · 韬的博客' : '韬的博客 · TaoAOW'}</title>
+    <meta name="description" content={entry?.summary ?? '走进韬的像素房间，在 TAO OS 中浏览晶胞和异形工厂的项目档案。'} />
+    <link rel="icon" href="/terminal.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <script is:inline>
-      try {
-        if (localStorage.getItem('tao-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
-      } catch {}
-    </script>
   </head>
-  <body id="top">
+  <body>
     <EntryGate />
-    <header>
-      <div class="wrap bar">
-        <a class="brand pixel" href="/"><img src="/fox.svg" alt="" width="42" height="38" />韬的博客</a>
-        <nav id="nav" aria-label="主导航">
-          {links.map(([id, label, href, Icon]) =>
-            <a data-section={id} aria-current={section === id ? 'page' : undefined} href={href}><Icon size={18} strokeWidth={2.3}/>{label}</a>
-          )}
-        </nav>
-        <div class="tools">
-          <a class="icon" href={profile.github} aria-label="GitHub 个人主页" title="GitHub" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.24c-3.26.7-3.95-1.39-3.95-1.39-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.11-.76.41-1.28.75-1.58-2.61-.29-5.35-1.3-5.35-5.78 0-1.28.46-2.32 1.21-3.14-.12-.3-.53-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.2 11.2 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.65 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.49-2.75 5.48-5.36 5.77.42.37.79 1.08.79 2.18v3.29c0 .32.21.68.82.57A11.7 11.7 0 0 0 12 .6Z"/></svg>
-          </a>
-          <button id="theme" class="icon" aria-label="切换深色模式"><Moon class="moon" size={22}/><Sun class="sun" size={22}/></button>
-          <button id="menu" class="icon" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><Menu class="open" /><X class="close" /></button>
-        </div>
-      </div>
-    </header>
-    <main><slot /></main>
-    <footer class="wrap">
-      <span>© {new Date().getFullYear()} TaoAOW · 用 Astro 搭建</span>
-      <a href="#top">回到顶部 <ArrowUp size={16}/></a>
-    </footer>
+    <main data-initial={initial ?? 'room'}>
+      <Room/>
+      <Desktop/>
+      <Archive/>
+      <Utilities/>
+    </main>
     <script>
-      const root = document.documentElement
-      const theme = document.querySelector<HTMLButtonElement>('#theme')!
-      const menu = document.querySelector<HTMLButtonElement>('#menu')!
-      const nav = document.querySelector('nav')!
-      function syncTheme() {
-        const label = root.dataset.theme === 'dark' ? '切换浅色模式' : '切换深色模式'
-        theme.setAttribute('aria-label', label)
-        theme.title = label
-      }
-      syncTheme()
-      theme.onclick = () => {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
-        try { localStorage.setItem('tao-theme', root.dataset.theme) } catch {}
-        syncTheme()
-      }
-      function toggleNav(open: boolean) {
-        menu.setAttribute('aria-expanded', String(open))
-        nav.classList.toggle('expanded', open)
-      }
-      menu.onclick = () => toggleNav(!nav.classList.contains('expanded'))
-      document.addEventListener('click', e => {
-        if (!menu.contains(e.target as Node)) toggleNav(false)
-      })
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && nav.classList.contains('expanded')) {
-          toggleNav(false)
-          menu.focus()
-        }
-      })
-      if (location.pathname === '/') {
-        const update = () => {
-          const key = location.hash.slice(1)
-          const current = ['projects','jingbao','shapez'].includes(key) ? 'projects' : 'home'
-          nav.querySelectorAll('a').forEach(link => {
-            if (link.dataset.section === current) link.setAttribute('aria-current', 'location')
-            else link.removeAttribute('aria-current')
-          })
-        }
-        update()
-        window.addEventListener('hashchange', update)
-      }
+      import '../scripts/system'
     </script>
   </body>
 </html>

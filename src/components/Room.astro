@@ -1,0 +1,67 @@
+---
+import NightScene from './NightScene.astro'
+import RainSwitch from './RainSwitch.astro'
+import Pointer from '@lucide/astro/icons/mouse-pointer-2'
+---
+<section data-view="room" tabindex="-1" aria-label="韬的像素房间">
+  <div class="panorama">
+    <NightScene />
+    <a class="monitor" href="#desktop" aria-label="接入电脑，打开 TAO OS 桌面">
+      <span class="brackets"></span>
+      <span class="connect"><Pointer size={17} fill="currentColor"/>接入电脑</span>
+    </a>
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="signature"><img src="/terminal.svg" alt="" width="32" height="28"/>TaoAOW</div>
+  <RainSwitch />
+</section>
+<style>
+  section { isolation: isolate; overflow: hidden; background: #080421 }
+  .panorama {
+    position: absolute; top: 50%; left: 69%;
+    width: max(100vw,225dvh); height: max(100dvh,44.445vw);
+    transform: translate(-69%,-50%);
+  }
+  .panorama :global(.scene)::after {
+    background: linear-gradient(180deg,#0402208f,transparent 16%,transparent 83%,#040220bf);
+  }
+  .panorama :global(.scene img) { height: 100%; object-position: center }
+  .panorama :global(.rain) { mask-image: radial-gradient(ellipse 30% 56% at 49% 13%,black 50%,transparent 100%) }
+  .monitor {
+    position: absolute; left: 60.5%; top: 39.3%; width: 18.65%; height: 25%;
+    display: grid; place-items: center; color: #fff;
+  }
+  .monitor::after { content:''; position:absolute; left: 100%; top: 0; width: 85%; height: 105% }
+  .monitor:hover .brackets, .monitor:focus-visible .brackets {
+    background-color: #25f8ff1a; transform: scale(1.035); filter: drop-shadow(0 0 7px #59faff)
+  }
+  .brackets {
+    position: absolute; inset: 2% 1%; --c: linear-gradient(#7ffaff 0 0);
+    background: var(--c) left top, var(--c) left top, var(--c) right top, var(--c) right top,
+      var(--c) left bottom, var(--c) left bottom, var(--c) right bottom, var(--c) right bottom;
+    background-size: 18px 3px,3px 18px; background-repeat: no-repeat;
+    transition: .25s; filter: drop-shadow(0 0 5px #26bcff);
+  }
+  .connect {
+    display: flex; align-items: center; gap: 9px; padding: 10px 16px; font: 20px var(--pixel);
+    background: #0d082bee; border: 1px solid #aaffff; box-shadow: 0 0 25px #41ddff77;
+    animation: hover 3s ease-in-out infinite; white-space: nowrap;
+  }
+  .connect svg { color: #68faff }
+  .monitor:hover .connect { background: #27145b }
+  .signature { display:flex; align-items:center; gap: 10px; position:absolute; left: 4vw }
+  .signature { top: 4vh; font: 30px var(--pixel); text-shadow: 1px 2px 5px #080328 }
+  .steam { position: absolute; left: 63.3%; top: 67% }
+  .steam i { position: absolute; bottom: 0; width: 3px; height: 11px; background: #ffd5fa88; animation: rise 3s infinite; opacity:0 }
+  .steam i:nth-child(2) { left: 10px; animation-delay: -1.8s }
+  .steam i:nth-child(3) { left: -7px; animation-delay: -.9s }
+  @keyframes hover { 50% { transform: translateY(-5px) } }
+  @keyframes rise { 15% { opacity:.8 } 60% { transform: translate(7px,-27px) } 100% { transform:translate(-4px,-55px); opacity:0 } }
+  @media (max-aspect-ratio: 1/1) {
+    .panorama { left: 50%; transform: translate(-69.9%,-50%) }
+    .monitor { width: min(18.65%,90vw); left: 69.9%; transform:translateX(-50%) }
+    .monitor::after { display:none }
+  }
+  @media(max-width:340px) { .signature { font-size:24px; gap:7px } }
+  @media(max-height:500px) { .connect { font-size:16px; padding:6px 10px } }
+</style>

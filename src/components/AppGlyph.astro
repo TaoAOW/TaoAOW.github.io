@@ -1,0 +1,44 @@
+---
+import GitMark from './GitMark.astro'
+interface Props { name: string }
+const { name } = Astro.props
+---
+{name === 'github' ? <GitMark/> :
+<svg viewBox="0 0 80 80" aria-hidden="true" fill="none">
+  {name === 'jingbao' &&
+    <g fill="currentColor">
+      <path d="M40 2 59 22 48 60 40 73 30 58 21 22Z"/>
+      <path fill="#90caff" d="m40 2 1 24-20-4zm1 24 18-4-19 51z"/>
+      <path fill="#4369cb" d="M21 22 41 26 40 73Z"/>
+      <path d="M5 27 20 34 31 65 12 53zm70 0L60 34 49 65 68 53zM40 78l-27-9-9-12zm1 0 26-9 9-12z"/>
+      <path fill="#92dfff" d="m5 27 26 38-19-12zm70 0L49 65l19-12Z"/>
+    </g>}
+  {name === 'shapez' &&
+    <g stroke="#f4f6ff" stroke-width="3.5" stroke-linejoin="round">
+      {[[40,5],[21,37],[59,37]].map(([x,y])=>
+        <g transform={'translate('+x+' '+y+')'}>
+          <path fill="#d6c9ff" d="M0 0 16 9 0 18-16 9Z"/>
+          <path fill="#667ad7" d="M-16 9 0 18 0 36-16 27Z"/>
+          <path fill="#aa97f7" d="M0 18 16 9 16 27 0 36Z"/>
+        </g>)}
+    </g>}
+  {name === 'projects' &&
+    <g fill="currentColor">
+      <path d="M4 13h24l9 9h34v35H4Z"/>
+      <path fill="#789cee" d="M9 26h56v31H9Z"/>
+      <path d="M5 66 15 34H78L67 66Z"/>
+      <path fill="#789cee" d="M25 46h27l-1 4H24zm-2 8h19l-1 4H22z"/>
+    </g>}
+  {name === 'terminal' &&
+    <g stroke="currentColor" stroke-width="5">
+      <rect x="6" y="12" width="68" height="56" rx="5" fill="#456ac2"/>
+      <path d="M6 23H73M19 34l11 10-11 10m20 1h20"/>
+    </g>}
+  {name === 'log' &&
+    <g>
+      <path fill="currentColor" d="M15 5h33l17 18v24H52v26H15Z"/>
+      <path fill="#819bea" d="M47 5v19h18zM23 31h28v4H23zm0 10h21v4H23zm0 10h15v4H23z"/>
+      <path d="m58 35 19 34H39Z" fill="#ff6586" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+      <path stroke="#fff" stroke-width="4" d="M58 47v11m0 3h0v3"/>
+    </g>}
+</svg>}

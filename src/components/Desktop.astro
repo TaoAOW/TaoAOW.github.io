@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets'
+import X from '@lucide/astro/icons/x'
+import Signal from '@lucide/astro/icons/signal'
+import External from '@lucide/astro/icons/external-link'
+import AppGlyph from './AppGlyph.astro'
+import orbit from '../assets/orbit.png'
+import { profile } from '../data'
+const shortcuts = [
+  ['jingbao','晶胞.exe'],['shapez','异形工厂.exe'],['projects','项目管理器'],
+  ['terminal','Terminal.exe'],['github','GitHub.url'],['log','Error.log']
+]
+---
+<section data-view="desktop" aria-label="TAO OS 桌面" tabindex="-1" hidden>
+  <div class="wall" aria-hidden="true">
+    <Image src={orbit} alt="" quality={88} loading="eager"/>
+    {Array.from({length:38}, (_,i) =>
+      <i style={'left:'+ ((i*29)%98) +'%;top:'+ ((i*37)%96) +'%;animation-delay:-'+ (i*1.728) +'s'}></i>
+    )}
+  </div>
+  <header>
+    <div class="identity"><img src="/terminal.svg" width="36" height="32" alt=""/>TAO OS</div>
+    <a href="#room" class="back" aria-label="退出电脑，返回房间">退出电脑<X size={24}/></a>
+  </header>
+  <nav aria-label="应用程序">
+    {shortcuts.map(([id,label]) =>
+      <a class="app" href={id==='github' ? profile.github : '#'+id} target={id==='github' ? '_blank' : undefined} rel="noreferrer">
+        <div class="tile">
+          <span><AppGlyph name={id}/></span>
+          {id === 'log' && <b id="alert-dot" aria-label="新消息"></b>}
+          {id === 'github' && <b class="external"><External size={16}/></b>}
+        </div>
+        <strong>{label}</strong>
+      </a>
+    )}
+  </nav>
+  <div class="taskbar">
+    <span><i></i>访客模式</span>
+    <span><Signal size={19}/><time></time></span>
+  </div>
+</section>
+<style>
+  section {
+    position: absolute; isolation: isolate; display: flex; flex-direction:column;
+    background: #090f2c; padding: 0 var(--space);
+  }
+  .wall { position:absolute; z-index:-1; inset:0; overflow:hidden; pointer-events:none }
+  .wall img { width:100%; height:100%; object-fit: cover }
+  .wall::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(#060a26b0, #0d0a331f 22%, #1c165140 69%, #080820bc),
+      repeating-linear-gradient(transparent 0 4px,#100e311a 4px 5px);
+    box-shadow: inset 0 0 12vmin #06082099;
+  }
+  .wall i {
+    position:absolute; width:4px; height:10px; background:#ffc7ff; border-radius:90% 0;
+    animation: drift 13s ease-in-out infinite; box-shadow:0 0 8px #fa5aff;
+  }
+  .wall i:nth-child(3n) { width:3px; height:3px; border-radius:0; background:white }
+  @keyframes drift {
+    0% { transform:translate(-5vw,14vh) rotate(-5deg); opacity:0 }
+    35% { opacity:.85 }
+    85%,100% { transform:translate(7vw,-12vh) rotate(200deg); opacity:0 }
+  }
+  header,.taskbar,.identity,.taskbar span { display:flex; align-items:center; gap:12px }
+  header,.taskbar { flex:none; justify-content:space-between; height:clamp(64px,11dvh,124px) }
+  .identity { font: 30px var(--pixel); text-shadow:0 0 16px #81bcff; letter-spacing:.04em }
+  .taskbar { color:#e2e8ff; font-size:15px; height:clamp(54px,9dvh,88px); border-top:1px solid #c0e2ff52 }
+  time { font:19px var(--mono); font-variant-numeric:tabular-nums }
+  .taskbar i { display:block; width:7px; height:7px; background:#85fff3; box-shadow:0 0 10px #36ffe4; transform:rotate(45deg) }
+  nav {
+    display:grid; grid-template-columns:repeat(3,1fr); align-content:center;
+    margin:auto; gap:clamp(28px,9vh,110px) 0; width:min(100%,1040px,123vh);
+    padding:20px 0;
+  }
+  .app { display:grid; justify-items:center; justify-self:center; gap:12px; min-width:0 }
+  strong { font-size:clamp(16px,1.5vw,25px); letter-spacing:.02em; text-shadow:0 2px 3px #02021a, 0 0 8px #090c35, 0 0 2px #030329 }
+  .tile {
+    position:relative; display:grid; place-items:center;
+    width:clamp(82px,15vmin,176px); aspect-ratio:1.12;
+    border-radius:9px; background: linear-gradient(140deg,#101742bd,#16235599);
+    box-shadow:inset 0 0 0 1px #95bfff33,0 8px 18px #16226635;
+    transition:background .22s, transform .25s,box-shadow .25s;
+  }
+  .tile span { width:54%; display:flex; filter:drop-shadow(0 4px 10px #7fbcff5c) }
+  .tile span :global(svg) { width:100%; height:auto }
+  .tile::after,.tile::before {
+    content:''; position:absolute; inset:-4px auto -4px -5px; width:11%; opacity:0;
+    border:3px solid #99dcff; border-right:none; filter:drop-shadow(0 0 5px #3db4ff);
+    transition:opacity .2s;
+  }
+  .tile::after { left:auto; right:-5px; transform:rotate(180deg) }
+  .app:is(:hover,:focus-visible) .tile {
+    transform:translateY(-5px); background:#2c4d9d9c; box-shadow:0 0 32px #739fff99,inset 0 0 25px #579aff99;
+  }
+  .app:is(:hover,:focus-visible) .tile::before,.app:is(:hover,:focus-visible) .tile::after { opacity:1 }
+  #alert-dot { position:absolute; top:-4px; right:-4px; background:#ff536b; width:15px; height:15px; border-radius:50%; border:2px solid white; box-shadow:0 0 14px #ff5274 }
+  .external { position:absolute; top:6%; right:7%; color:#c0d5ff }
+  @media(max-width:650px) and (orientation:portrait) {
+    nav { grid-template-columns:1fr 1fr; gap:clamp(14px,5dvh,54px) 0; max-width:440px }
+    .tile { width:clamp(68px,min(25vw,12dvh),125px) }
+    .identity { font-size:23px; gap:8px }
+    .identity img { width:27px; height:auto }
+    .app { gap:9px }
+    strong { font-size:15px }
+  }
+  @media(max-height:530px) {
+    header,.taskbar { height:48px }
+    .tile { width:clamp(48px,16dvh,82px) }
+    nav { gap:4vh 0; padding:6px 0; width:min(100%,680px) }
+    .app { gap:6px }
+    strong { font-size:14px }
+  }
+</style>

@@ -1,0 +1,64 @@
+<div id="intrusion" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <div class="topline"><b>TAO-001</b><span>SECURITY SYSTEM</span></div>
+  <div class="reticle" aria-hidden="true">
+  <div class="alert">
+    <svg class="warning-symbol" viewBox="0 0 120 108" fill="none" stroke="currentColor">
+      <path d="M54 8H66L116 94 110 104H10L4 94Z" stroke-width="4"/>
+      <path d="M60 19 105 96H15Z" stroke-width="1.5"/>
+      <path d="M54 44H66L63 72H57Z M56 79H64V87H56Z" fill="currentColor"/>
+    </svg>
+    <div class="breach">现实入侵</div>
+    <div class="breach-en">REALITY BREACH</div>
+  </div>
+  </div>
+  <div class="boot">
+    <div><span id="phase">正在接入 TAO-001</span><strong>0%</strong></div>
+    <div class="load"><i></i></div>
+  </div>
+</div>
+<style>
+  #intrusion {
+    --signal: #ff5264;
+    position: fixed; inset: 0; display:grid; place-items:center; z-index: 3; overflow:hidden;
+    background:radial-gradient(ellipse at center,#681021 0%,#260714 48%,#090613 95%);
+    color:var(--signal); font-family:var(--mono);
+  }
+  #intrusion.stable { --signal: #6dfaff; background:radial-gradient(ellipse,#423594,#080e35 72%); }
+  canvas,#intrusion::after { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+  #intrusion::after { content:''; background:repeating-linear-gradient(transparent 0 3px,#0503113d 3px 4px) }
+  .topline { position:absolute; top:5vh; display:flex; gap:15px; align-items:center; height:42px; font-size:14px }
+  .topline { left:5vw; letter-spacing:.14em }
+  .topline b { border-left:4px solid; padding-left:12px }
+  .reticle { display:grid; place-items:center; position:relative }
+  .alert { grid-area:1/1; position:relative; text-align:center; text-shadow:0 0 28px #fa2247; line-height:1.15 }
+  .warning-symbol { width: min(18vmin,150px); filter:drop-shadow(0 0 12px currentColor); margin-bottom:2vh }
+  .breach {
+    position:relative; font:clamp(36px, min(12vw,11vh),142px)/1.15 var(--pixel); color:#fff7f7;
+    letter-spacing:.09em; padding-left:.09em; -webkit-text-stroke:.032em;
+    text-shadow:4px 0 #fa1749,-3px 0 #dc689b,0 0 22px #f41a3477;
+  }
+  .breach::before,.breach::after {
+    content:attr(data-text); position:absolute; inset:0; padding-left:.09em; color:#ffccd5;
+    clip-path:polygon(0 12%,100% 12%,100% 22%,0 22%,0 65%,100% 65%,100% 71%,0 71%);
+    animation: glitch 1.35s steps(1) infinite;
+  }
+  .breach::after { animation-delay:-.57s; color:var(--signal); clip-path:inset(44% 0 47%) }
+  .breach-en { color:#ffadba; font:bold clamp(12px,2vmin,22px) var(--mono); letter-spacing:.55em; padding-left:.55em; margin-top:1.6vh }
+  .stable .breach-en { color:#83ffff }
+  .boot { width:min(74vw,670px); position:absolute; bottom:9vh }
+  .boot>div { display:flex; justify-content:space-between; gap:15px; align-items:baseline; color:#ffe8eb; font-size:clamp(14px,2vmin,18px) }
+  .boot strong { font-size:clamp(22px,4vmin,42px); color:var(--signal) }
+  .load { height:12px; margin-top:10px; background:#0b0714; outline:1px solid #fcdde866; outline-offset:4px }
+  .load i { height:100%; background:repeating-linear-gradient(-55deg,var(--signal) 0 7px,transparent 7px 10px); box-shadow:0 0 14px #ff355545 }
+  .stable .breach::before,.stable .breach::after { display:none }
+  .stable .breach { text-shadow:3px 0 #587bff,-2px 0 #16cde3 }
+  .stable .alert { text-shadow:0 0 28px #2579ff }
+  @keyframes glitch {
+    0%,20%,68%,92% { transform:translateX(0); opacity:0 }
+    12%,61% { transform:translateX(-.2em); opacity:1 }
+    16%,88% { transform:translateX(.34em); opacity:.85 }
+  }
+  @media(max-width:580px) { .topline span { display:none } .boot { width:86vw } }
+  @media(max-height:500px) { .boot { bottom:5vh } .topline { top:2vh } }
+</style>

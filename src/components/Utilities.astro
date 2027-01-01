@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets'
+import Right from '@lucide/astro/icons/arrow-up-right'
+import { projects } from '../data'
+import ScreenBar from './ScreenBar.astro'
+---
+<section class="panel" data-view="projects" aria-label="项目管理器" tabindex="-1" hidden>
+  <ScreenBar name="projects" title="项目管理器"/>
+  <div class="library">
+    {Object.entries(projects).map(([id,project])=>(
+      <a href={'#'+id}>
+        <Image src={project.image} alt={project.alt} width={900} loading="lazy"/>
+        <h2>{project.name}<Right/></h2>
+        <p>{project.summary}</p>
+        <span>已阅 <b data-progress={id}>0%</b></span>
+      </a>
+    ))}
+  </div>
+</section>
+<section class="panel" data-view="terminal" aria-label="模拟终端" tabindex="-1" hidden>
+  <ScreenBar name="terminal" title="Terminal.exe"/>
+  <div class="console">
+    <div class="output">
+      <strong>TAO OS / GUEST</strong>
+      <p>访客终端已连接。输入 help 查看可用命令。</p>
+      <div id="history" role="log"></div>
+    </div>
+    <form id="command">
+      <label for="cmd">guest@tao:~$</label>
+      <input id="cmd" type="text" aria-label="终端命令" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100"/>
+      <button>执行 ↵</button>
+    </form>
+    <div class="commands">{['help','ls','open 晶胞','open 异形工厂','cat Error.log','clear'].map(cmd=><button>{cmd}</button>)}</div>
+  </div>
+</section>
+<section class="panel" data-view="log" aria-label="访问异常日志" tabindex="-1" hidden>
+  <ScreenBar name="log" title="Error.log"/>
+  <div class="report">
+    <div class="report-head">TAO-001 <span>异常中断</span></div>
+    <div class="percent">99% <i></i></div>
+    <div class="events">
+      {['检测到外部访问请求','防御系统已启动','发现未知变量，进程中断','访客权限已授予'].map(text=><p><time/>{text}</p>)}
+    </div>
+    <p>管理员主动关闭了防御系统。</p>
+    <blockquote>「来都来了，随便看看吧。」</blockquote>
+  </div>
+</section>
+<style>
+  .library { width:min(1120px,100%); margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:3vw; padding-block:30px }
+  .library a { display:flex; flex-direction:column; border:1px solid #91c8ff6b; background:#08163496; transition:.25s }
+  .library a:hover,.library a:focus-visible { border-color:#94ecff; box-shadow:0 0 40px #62a6ff40; transform:translateY(-5px) }
+  .library img { width:100%; aspect-ratio:2.25; object-fit:cover }
+  h2 { display:flex; justify-content:space-between; margin:20px 24px 0; font-size:24px }
+  .library p { margin:8px 24px 20px; color:#d8e5ff; line-height:1.75 }
+  .library span { margin:auto 24px 20px; font-size:15px; color:#9ae4ff }
+  .console,.report { width:min(900px,100%); margin:auto; border:1px solid #93cdff63; background:#040c20ce; box-shadow:0 0 30px #0e143e4d; padding:clamp(17px,3vw,44px); font:16px/1.8 var(--mono) }
+  .console { height:clamp(320px,65dvh,700px); display:flex; flex-direction:column }
+  .console strong, label { color:#7ffdee }
+  .output { overflow:auto; flex:1; white-space:pre-wrap; overflow-wrap:anywhere; color:#c8deff }
+  #history :global(.prompt) { color:#80e2ff; margin-top:10px }
+  form { display:flex; gap:10px; align-items:center; border-top:1px solid #8aa5d944; padding:12px 0 }
+  input { color:white; border:none; background:transparent; width:0; flex:1; font:inherit; outline-offset:2px }
+  button { display:flex; align-items:center; gap:9px; color:#b7e2ff; font:14px/1.7 var(--mono); border:1px solid #8eace86b; padding:5px 10px }
+  button:hover { background:#2d5088 }
+  .commands { display:flex; gap:8px; flex-wrap:wrap }
+  [data-view="log"] { background:radial-gradient(ellipse at 30% 80%,#9f293d88,transparent 75%), linear-gradient(#130b19,#541426) }
+  .report { width:min(710px,100%); background:#210814a3; border-color:#ff8c9380; margin-block:auto }
+  .report-head,.percent { display:flex; align-items:center; gap:20px; justify-content:space-between; font-weight:bold; color:#ff9aa3; letter-spacing:.1em }
+  .percent { font-size:40px; letter-spacing:0; margin:8px 0; line-height:1.3 }
+  .percent i { flex:1; height:13px; background:repeating-linear-gradient(-55deg,#ff6377 0 6px,transparent 6px 10px); box-shadow:0 0 12px #ff30505c }
+  .events { margin:12px 0 22px; padding-block:14px; border-block:1px solid #ff8c9350 }
+  time { color:#ffadb4; margin-right:16px }
+  blockquote { margin:12px 0 0; font-size:clamp(18px,2vw,26px); font-weight:bold }
+  @media(max-width:660px){
+    .library { grid-template-columns:1fr; gap:18px; padding-block:0 }
+    h2 { margin:12px 14px 0; font-size:19px }
+    .library p,.library span { margin:6px 14px 12px; font-size:14px }
+    .console,.report { font-size:14px }
+    .commands { gap:5px }
+    .commands button { font-size:12px; padding:4px 6px }
+    input { font-size:16px }
+    time { margin-right:8px }
+  }
+</style>
